@@ -4,7 +4,7 @@ import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "continuity/data.json").read_text())
@@ -151,6 +151,22 @@ writing_count = len(re.findall(r'<li><a href="[^\"]+"><span>\d+</span><strong>',
 count_match = re.search(r'class="writing-index-count"><strong>(\d+)</strong>', writing_html)
 if not count_match or int(count_match.group(1)) != writing_count:
     raise SystemExit(f"ERROR: Writing label does not match {writing_count} catalog entries")
+# Validate every count readers or preview crawlers see, not only the hero total.
+for shelf_id, shelf in re.findall(r'<article id="([^"]+)">(.*?)</article>', writing_html, re.S):
+    entries = len(re.findall(r'<li>', shelf))
+    label = re.search(r'<p>(\d+) pieces</p>', shelf)
+    if not label or int(label.group(1)) != entries:
+        raise SystemExit(f"ERROR: Writing section {shelf_id} count does not match {entries} entries")
+for field in ('description', 'og:description', 'twitter:description'):
+    tag = re.search(r'<meta (?:name|property)="' + re.escape(field) + r'" content="([^"]*)"', writing_html)
+    shown = re.search(r'(\d+) essays', tag.group(1)) if tag else None
+    if not shown or int(shown.group(1)) != writing_count:
+        raise SystemExit(f"ERROR: Writing {field} does not match {writing_count} entries")
+writing_urls = [urljoin('https://fieldlight.com/writing/', href) for href in
+                re.findall(r'<li><a href="([^"]+)"><span>\d+</span><strong>', writing_html)]
+if len(set(writing_urls)) != writing_count:
+    raise SystemExit("ERROR: Writing catalog contains duplicate pieces")
+
 home_html = (ROOT / "index.html").read_text()
 for shown in re.findall(r"(\d+) authored pieces", home_html):
     if int(shown) != writing_count:
@@ -164,6 +180,10 @@ if len(set(json_urls)) != len(json_urls) or len(set(rss_urls)) != len(rss_urls):
     raise SystemExit("ERROR: duplicate feed URLs")
 if set(json_urls) != set(rss_urls):
     raise SystemExit("ERROR: JSON and RSS feeds list different works")
+if set(writing_urls) != set(json_urls):
+    missing = sorted(set(json_urls) - set(writing_urls))
+    extra = sorted(set(writing_urls) - set(json_urls))
+    raise SystemExit(f"ERROR: Writing catalog and publication feed differ; missing from Writing: {missing}; missing from feed: {extra}")
 json_by_url = {item["url"]: item for item in json_items}
 for item in rss_items:
     counterpart = json_by_url[item.findtext("link")]
