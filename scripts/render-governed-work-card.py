@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the article's typographic share card. Requires Pillow and Avenir Next.
+"""Render the article's typographic share card. Requires Pillow, Avenir Next and Helvetica Neue.
 
 Usage: python render-governed-work-card.py
 The PNG is committed; website builds do not require these design dependencies.
@@ -9,10 +9,11 @@ import math
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'writing/fieldlight-mesh-from-message-passing-to-governed-work/assets/governed-work-share-v1.png'
+OUT = ROOT / 'writing/fieldlight-mesh-from-message-passing-to-governed-work/assets/governed-work-share-v2.png'
 S = 3
 W, H = 1200, 630
 FONT = '/System/Library/Fonts/Avenir Next.ttc'
+TITLE_FONT = '/System/Library/Fonts/HelveticaNeue.ttc'
 cream = '#fff8e9'
 teal = '#42d5cb'
 gold = '#e2b54c'
@@ -29,8 +30,8 @@ def line(points, fill, width=1):
     d.line([(int(x*S),int(y*S)) for x,y in points], fill=fill, width=max(1,int(width*S)))
 def circle(x,y,r,fill=None,outline=None,width=1):
     d.ellipse(((x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S),fill=fill,outline=outline,width=int(width*S))
-def text(x,y,value,size=24,color=cream,index=7):
-    f=ImageFont.truetype(FONT,size*S,index=index)
+def text(x,y,value,size=24,color=cream,index=7,font=FONT):
+    f=ImageFont.truetype(font,size*S,index=index)
     d.text((x*S,y*S),value,font=f,fill=color,anchor='lt')
     return d.textlength(value,font=f)/S
 
@@ -64,7 +65,7 @@ circle(925,368,5,fill=teal)
 text(64,48,'Fieldlight Institute',27,index=5)
 spaced(64,126,'FIELDLIGHT MESH',size=20)
 for y,value,color in [(183,'From message',cream),(278,'passing to',cream),(373,'governed work.',teal)]:
-    width=text(60,y,value,88,color,index=8)
+    width=text(60,y,value,92,color,index=10,font=TITLE_FONT)
     assert width<800,(value,width)
 line([(64,531),(1136,531)],'#42505c')
 text(64,558,'Anni McHenry',22,index=5)
