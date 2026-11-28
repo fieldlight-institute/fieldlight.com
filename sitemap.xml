@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fieldlight.com/continuity/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://fieldlight.com/engage/</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://fieldlight.com/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://fieldlight.com/institute/governed-archive-acquisition/</loc>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://fieldlight.com/stream/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://fieldlight.com/stream/posts/post-179475614500839266641283953191248789991/</loc>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://fieldlight.com/stream/publications/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://fieldlight.com/systems/</loc>
@@ -141,8 +141,12 @@
     <lastmod>2026-11-16</lastmod>
   </url>
   <url>
+    <loc>https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
     <loc>https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://fieldlight.com/writing/fieldlight-the-self-on-the-wire/</loc>
@@ -170,7 +174,7 @@
   </url>
   <url>
     <loc>https://fieldlight.com/writing/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://fieldlight.com/writing/institutional-transition-documentation-methodology/</loc>
@@ -300,5 +304,4 @@
     <loc>https://fieldlight.com/writing/vault-flower-memory-between-agents/</loc>
     <lastmod>2026-11-16</lastmod>
   </url>
-  <url><loc>https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/</loc><lastmod>2026-11-27</lastmod></url>
 </urlset>
