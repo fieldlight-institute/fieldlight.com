@@ -9,7 +9,7 @@ import math
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'writing/fieldlight-mesh-from-message-passing-to-governed-work/assets/governed-work-share-v3.png'
+OUT = ROOT / 'writing/fieldlight-mesh-from-message-passing-to-governed-work/assets/governed-work-share-v4.png'
 S = 3
 W, H = 1200, 630
 FONTS = Path('/System/Library/Fonts/Supplemental')
@@ -45,6 +45,37 @@ def spaced(x,y,value,size=17,color=MUTED,spacing=2):
 # Shared palette, subtle grid, editorial margins and serif typography.
 for x in range(0,W,72): line([(x,0),(x,H)],'#14303a',0.5)
 for y in range(0,H,72): line([(0,y),(W,y)],'#14303a',0.5)
+# Restore the original Astra-Lemur orbit, scaled into the headline's right margin.
+def orbit_point(x,y):
+    return (1010+(x-1005)*0.65, 270+(y-315)*0.65)
+
+def orbit_circle(x,y,r,fill=None,outline=None,width=1):
+    cx,cy=orbit_point(x,y)
+    radius=r*0.65
+    d.ellipse(((cx-radius)*S,(cy-radius)*S,(cx+radius)*S,(cy+radius)*S),
+              fill=fill,outline=outline,width=max(1,int(width*S)))
+
+def orbit_curve(points,color,width):
+    curve=[]
+    for i in range(181):
+        t=i/180; u=1-t
+        x=u**3*points[0][0]+3*u*u*t*points[1][0]+3*u*t*t*points[2][0]+t**3*points[3][0]
+        y=u**3*points[0][1]+3*u*u*t*points[1][1]+3*u*t*t*points[2][1]+t**3*points[3][1]
+        curve.append(orbit_point(x,y))
+    line(curve,color,width)
+
+for radius in (104,144,184):
+    orbit_circle(1005,315,radius,outline='#2b404d')
+orbit_curve([(940,242),(1080,180),(1135,320),(1068,385)],'#42d5cb',2)
+orbit_curve([(1068,385),(925,456),(870,305),(940,242)],'#b3a5df',1.5)
+for x,y,label,dx,dy in [(940,242,'ASTRA',-34,-55),(1068,385,'LEMUR',-34,36)]:
+    orbit_circle(x,y,19,fill='#0d2231',outline='#42d5cb',width=1.5)
+    orbit_circle(x,y,6,fill=CREAM)
+    tx,ty=orbit_point(x+dx,y+dy)
+    spaced(tx,ty,label,size=11,color='#c8d5df',spacing=1.1)
+orbit_circle(1076,264,5,fill='#e2b54c')
+orbit_circle(925,368,5,fill='#42d5cb')
+
 for x1,x2,color in [(72,168,'#347d6b'),(168,222,'#d5a72e'),(222,296,'#8066cf')]:
     line([(x1,66),(x2,66)],color,6)
 spaced(72,103,'FIELDLIGHT MESH',19,'#dbb44e',3)
