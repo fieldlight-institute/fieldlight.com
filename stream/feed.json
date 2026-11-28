@@ -12,6 +12,21 @@
   ],
   "items": [
     {
+      "id": "https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/",
+      "url": "https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/",
+      "title": "Fieldlight Mesh: From Message Passing to Governed Work",
+      "summary": "What Mella's first cross-machine research experiment demonstrates about authorization, continuity, and the return of evidence.",
+      "authors": [
+        {
+          "name": "Anni McHenry",
+          "url": "https://fieldlight.com/#anni-mchenry"
+        }
+      ],
+      "image": "https://fieldlight.com/assets/fieldlight-burst-touch.png",
+      "date_published": "2026-11-27T00:00:00Z",
+      "content_text": "What Mella's first cross-machine research experiment demonstrates about authorization, continuity, and the return of evidence."
+    },
+    {
       "id": "https://fieldlight.com/writing/the-third-institution/",
       "url": "https://fieldlight.com/writing/the-third-institution/",
       "title": "The Third Institution",

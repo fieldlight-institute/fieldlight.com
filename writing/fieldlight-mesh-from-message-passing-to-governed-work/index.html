@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldlight Mesh: From Message Passing to Governed Work | Fieldlight Institute</title>
+<meta name="description" content="What Mella&#x27;s first cross-machine research experiment demonstrates about authorization, continuity, and the return of evidence."><meta name="author" content="Anni McHenry">
+<link rel="canonical" href="https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/"><link rel="icon" href="/assets/fieldlight-burst-48.png"><meta name="theme-color" content="#071c30">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Fieldlight Institute"><meta property="og:title" content="Fieldlight Mesh: From Message Passing to Governed Work"><meta property="og:description" content="What Mella&#x27;s first cross-machine research experiment demonstrates about authorization, continuity, and the return of evidence."><meta property="og:url" content="https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/"><meta property="og:image" content="https://fieldlight.com/assets/fieldlight-burst-touch.png"><meta property="og:image:alt" content="Fieldlight Institute emblem">
+<meta property="article:published_time" content="2026-11-27"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/#article", "url": "https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/", "headline": "Fieldlight Mesh: From Message Passing to Governed Work", "description": "What Mella's first cross-machine research experiment demonstrates about authorization, continuity, and the return of evidence.", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "author": {"@type": "Person", "name": "Anni McHenry", "url": "https://fieldlight.com/#anni-mchenry"}, "publisher": {"@type": "Organization", "name": "Fieldlight Institute", "url": "https://fieldlight.com/"}, "mainEntityOfPage": "https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/", "image": "https://fieldlight.com/assets/fieldlight-burst-touch.png"}</script>
+<link rel="stylesheet" href="/styles.css?v=37"><link rel="stylesheet" href="/discovery.css?v=4"><link rel="stylesheet" href="reading.css">
+<link rel="alternate" type="application/rss+xml" title="Fieldlight — Everything" href="https://fieldlight.com/stream/feed.xml"><link rel="alternate" type="application/rss+xml" title="Fieldlight — Publications" href="https://fieldlight.com/feed.xml"><link rel="alternate" type="application/feed+json" title="Fieldlight — Everything" href="https://fieldlight.com/stream/feed.json"><link rel="alternate" type="application/feed+json" title="Fieldlight — Publications" href="https://fieldlight.com/feed.json">
+</head><body><a class="mesh-skip" href="#essay">Skip to article</a><header class="site-header global-site-header">
+      <a class="brand" href="../../" aria-label="Fieldlight Institute home">
+        <span class="brand-name">Fieldlight Institute</span>
+      </a>
+      <nav class="nav global-primary-nav" aria-label="Primary navigation">
+        <a href="../../institute/">The Institute</a>
+        <a href="../../systems/">Systems</a>
+        <a href="../" aria-current="page">Writing</a><a href="/stream/">Stream</a>
+        <a href="../../story-worlds/">Story Worlds</a>
+        <a href="../../continuity/">Continuity</a>
+      <a href="/engage/">Engage</a></nav>
+    </header>
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><div class="article-breadcrumb-path"><a href="/writing/">Writing</a><span aria-hidden="true"> / </span><a href="/writing/#infrastructure-local-authority-and-safety">Infrastructure, local authority, and safety</a></div><a class="article-source-link" href="https://github.com/annimch04/public-writing/blob/main/edge-infrastructure-and-safety/fieldlight-mesh-from-message-passing-to-governed-work.md">Canonical source ↗</a></nav>
+<main><article class="reading-page mesh-review-page governed-work">
+<header class="mesh-review-hero"><div class="mesh-review-hero-copy"><div class="article-kicker"><a href="https://github.com/annimch04/fieldlight-mesh">Fieldlight Mesh</a><span>Implementation record / November 2026</span></div><h1>From message passing<br><span>to governed work.</span></h1><p class="article-author-byline">By <a href="/#anni-mchenry" rel="author">Anni McHenry</a> · <time datetime="2026-11-27">27 November 2026</time></p><p class="article-deck">What Mella&#x27;s first cross-machine research experiment demonstrates about authorization, continuity, and the return of evidence.</p><a class="read-start" href="#essay">Read the record ↓</a></div>
+<aside class="milestone-strip" aria-label="Two implementation milestones"><div><span>25 November</span><strong>Work returns<br>with evidence.</strong><p>An authorized research experiment runs across machines and resumes from a checkpoint.</p></div><div><span>27 November</span><strong>A secure<br>connection.</strong><p>Encrypted SIL messages travel between Astra and Lemur, with verified identities and durable custody.</p></div></aside></header>
+<div class="article-shell mesh-review-shell"><aside class="article-context mesh-review-context"><p class="eyebrow">In this record</p><nav class="section-index" aria-label="Article sections"><a href="#from-a-message-to-an-assignment">From a message to an assignment</a><a href="#what-the-first-tests-established">What the first tests established</a><a href="#the-first-academic-training-experiment">The first academic training experiment</a><a href="#returning-evidence-to-the-conversation">Returning evidence to the conversation</a><a href="#november-27-the-secure-mesh-connection">November 27: the secure Mesh connection</a><a href="#what-is-public-and-what-remains-to-be-built">What is public, and what remains to be built</a></nav><p class="eyebrow">Earlier evidence</p><a href="/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/">The July implementation review</a><p class="eyebrow">Implementation</p><a href="https://github.com/annimch04/fieldlight-mesh/blob/main/04_infrastructure/mesh/docs/SECURE_SIL_DEPLOYMENT.md">Secure Mesh deployment record</a><p><a href="https://github.com/annimch04/public-writing/blob/main/edge-infrastructure-and-safety/fieldlight-mesh-from-message-passing-to-governed-work.md">Authored source and revisions</a></p></aside><div class="article-body mesh-review-body" id="essay"><p><em>A companion to <a
+href="https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/">Fieldlight
+Mesh: What Works, What Doesn’t Yet, and What Comes Next</a>, published
+July 28, 2026. This article records Mella’s November 25 research
+milestone and a November 27 secure Mesh deployment update.</em></p>
+<p>Work distributed across machines needs a way to remember what was
+authorized, continue when a connection ends, and return a result that
+can be checked. Otherwise, each interruption makes the person
+responsible for reconstructing the task: what ran, what survived, and
+whether the result belongs to the question they asked.</p>
+<p>Mella has now completed a bounded version of that loop. A local
+intelligence proposed an installed research experiment, an approval
+recorded the owner’s authorization, and a separate System76 computer
+carried out the work. Training resumed after an interruption. Verified
+results returned to the Mac and became available in the continuing
+conversation.</p>
+<p>This is a milestone for Fieldlight’s intelligence infrastructure. It
+connects communication to consequential work while preserving a record
+of the permission, execution, and result.</p>
+<p>It also establishes a specific boundary. Mella’s tested workflow uses
+encrypted SSH exchanges. It does not complete the original Fieldlight
+Mesh messaging protocol or establish a production mesh network.</p>
+<section id="from-a-message-to-an-assignment" class="level2">
+<h2>From a message to an assignment</h2>
+<p>The July Mesh review described working components for local identity,
+message framing, discovery, durable inboxes, signed public objects, and
+delegated-action review. Reliable delivery between independent machines
+remained an open acceptance test. Transport encryption and a complete
+cryptographic authority layer were still unfinished.</p>
+<p>Mella’s November work addresses a related problem: what happens after
+a person authorizes a task that will run elsewhere?</p>
+<p>A delivered message is only the beginning. The receiving machine
+needs to know which operation is permitted, which inputs belong to it,
+and how to retain its progress. The initiating machine needs to
+distinguish an accepted assignment from a completed one and verify what
+comes back. The person needs to be able to resume the inquiry without
+rebuilding its history.</p>
+<p>The current implementation gives an assignment a persistent record, a
+bounded authorization, execution states, a cancellation path, and
+verified result storage. Cancellation remains an explicit request when
+the machines cannot communicate; the interface must preserve that
+distinction rather than imply that disconnected work has already
+stopped.</p>
+<p>These are the practical obligations behind the phrase <em>governed
+work</em>.</p>
+</section>
+<section id="what-the-first-tests-established" class="level2">
+<h2>What the first tests established</h2>
+<p>The first workload reproduced a recovered language-model baseline on
+the System76. Its outputs matched the preserved Mac baseline within the
+tested numerical tolerances. The original weights remained
+unchanged.</p>
+<p>During that run, the coordinator stopped polling for 45 seconds. The
+worker completed the accepted assignment independently, and the result
+was collected when polling resumed. A separate service-restart test
+retained the interrupted attempt and successfully retried the baseline
+operation. That establishes recovery for this bounded operation; it does
+not establish that arbitrary work can be retried without duplicating its
+effects.</p>
+<p>The worker also prevented idle sleep during execution and released
+that protection afterward. Task records and completed results were
+restored into an independent directory. Physical lid closure, a machine
+reboot during work, and a complete restoration of the worker’s
+environment remained untested at this milestone.</p>
+<p>The next test brought training into the same workflow.</p>
+</section>
+<section id="the-first-academic-training-experiment" class="level2">
+<h2>The first academic training experiment</h2>
+<p>Mella’s resident proposed a research recipe already installed by the
+owner. The model could present that experiment for approval; they could
+not invent a new executable operation or grant themselves permission to
+run it. The approval card bound the displayed plan to a single-use
+authorization.</p>
+<p>For this acceptance test, Codex activated the card under my explicit
+instruction to run the experiment. That distinction matters to the
+record: the authorization was mine, and the interface action was
+delegated.</p>
+<p>The System76 then completed one training pass through <strong>14
+complete academic works I had written</strong>, using <strong>two
+separate works for validation</strong>. The reserved final test set was
+not transferred or used.</p>
+<p>After the second training update, the worker service was deliberately
+restarted. Training resumed from a checkpoint containing the model,
+optimizer, and random-number state, then completed all 14 updates. The
+Mac coordinator also restarted during execution.</p>
+<p>Validation prediction loss fell from <strong>4.677405 to
+4.510342</strong>, a <strong>3.57% reduction</strong>. On this measure,
+the trained model became better at predicting the selected held-out
+text. The short English continuations remained rough; this result does
+not establish conversational fluency or general reasoning ability.</p>
+<p>The trained model returned to the Mac, where a fresh load reproduced
+eight prompt continuations from the Linux run. The source papers and
+original weights remained unchanged. A separate recovery package
+restored the coordinator’s completed task and results without
+reactivating dispatch.</p>
+<p>At this November 25 milestone, the application suite passed
+<strong>176 tests</strong>. That is a dated implementation result
+alongside the machine tests, not a count of completed field trials.</p>
+</section>
+<section id="returning-evidence-to-the-conversation" class="level2">
+<h2>Returning evidence to the conversation</h2>
+<p>The return path is part of the research system.</p>
+<p>Mella’s resident could read the verified report and discuss the
+before-and-after loss values in the conversation where the work
+belonged. The task, its authorization, its interruptions, and its
+findings remained connected. The person could examine the result and
+decide what to investigate next.</p>
+<p>This gives continuity a concrete meaning. A task can proceed without
+continuous contact, yet remain accountable to its original scope. A
+model can participate in proposing and interpreting work while the
+execution system enforces the permissions attached to that
+assignment.</p>
+<p>The current permission mechanism is deliberately narrow. It relies on
+trusted local administration and approval of installed operations. It
+does not yet provide the signed, portable, revocable authority chain
+envisioned for the wider Mesh.</p>
+</section>
+<section id="november-27-the-secure-mesh-connection" class="level2">
+<h2>November 27: the secure Mesh connection</h2>
+<p>Since the research milestone, Fieldlight Mesh itself has crossed
+another boundary. A new secure SIL service is now installed on Astra,
+the Mac, and Lemur, the System76. Synthetic messages traveled directly
+across the local network in both directions, with encryption, verified
+node identities, and signed acknowledgements. The recipient stored each
+message and its signature evidence before acknowledging receipt.</p>
+<p>The services were restarted independently. Retrying the same messages
+returned duplicate receipts without creating duplicate inbox entries.
+With Lemur’s receiver stopped, a new message failed to connect; after it
+restarted, manually retrying the retained message succeeded. Reusing an
+existing message identifier with different content was rejected. The
+original signatures were then verified from both machines’ stored
+records.</p>
+<p>The implementation uses TLS 1.3 and Ed25519 signatures. Its signed
+JSON envelope is an explicit evolution from the earlier bare YAML
+transport, preserving SIL’s addressed-message structure. The Mesh suite
+now passes <strong>47 tests</strong>. The <a
+href="https://github.com/annimch04/fieldlight-mesh/blob/main/04_infrastructure/mesh/docs/SECURE_SIL_DEPLOYMENT.md">deployment
+record</a> documents the test and its limits.</p>
+<p>This closes a first secure, bidirectional LAN delivery test for SIL.
+The retry was manual, and the interruption was a stopped receiver, not a
+physical network outage. Automatic offline delivery, independent
+external networks, key renewal and revocation, and private multi-hop
+routing remain ahead. Mella’s existing conversation still uses its SSH
+path; connecting it to this service is a separate integration step.</p>
+</section>
+<section id="what-is-public-and-what-remains-to-be-built"
+class="level2">
+<h2>What is public, and what remains to be built</h2>
+<p>The research workflow described here belongs to the privately
+developed Mella application. <a
+href="https://github.com/fieldlight-institute/mella-core">Mella Core</a>
+is its public record and recovery foundation; cloning Core does not
+reproduce this distributed training experiment. Publishing a milestone
+makes the result available for scrutiny without making the full
+application, private research corpus, or model artifacts a public
+release.</p>
+<p>Mella’s next acceptance work includes physical sleep and reboot
+behavior, a complete independently restorable worker backup, and
+deliberate expansion of the operations that can be authorized. At this
+milestone, the System76 needed to remain logged in. Independent
+execution of an accepted task did not establish that the coordinating
+intelligence could continue planning while the Mac was asleep.</p>
+<p>Fieldlight Mesh now has evidence for secure direct delivery and
+durable custody between these two machines. Turning that into a
+production network still requires persistent outgoing queues, usable
+enrollment and key recovery, signed authority that can expire or be
+revoked, and sustained operation under failures. Multi-hop routing,
+public Town Square operation, and the full mobile-node deployment remain
+separate milestones.</p>
+<p>The connection between these efforts is architectural. Identity
+establishes who is participating. Authorization establishes what may
+happen. Transport carries the assignment. Execution produces a result.
+Custody and recovery preserve the record. Each boundary needs its own
+evidence before the whole chain can be treated as dependable
+infrastructure.</p>
+<p>The November experiment closes one meaningful part of that chain. An
+authorized research task crossed machines, recovered from a service
+interruption, and returned a verified result to an ongoing inquiry. Its
+next question could begin with the accumulated record intact.</p>
+<p>That is the kind of continuity Fieldlight is building: the ability to
+carry work forward while preserving who authorized it, how it happened,
+and the person’s ability to decide what comes next.</p>
+</section>
+</div></div>
+</article></main><div class="fl-discovery"><section aria-labelledby="fl-follow-title" class="fl-follow" id="fl-follow"><div class="fl-follow-copy"><p class="fl-discovery-label">Follow Fieldlight</p><h2 id="fl-follow-title">The work continues.</h2><p>Writing, research, photographs, and thoughts by Anni McHenry. Follow the full stream in your reader, or receive substantial new work by email.</p></div><div class="fl-follow-actions"><form action="https://buttondown.com/api/emails/embed-subscribe/fieldlight" class="fl-email-form" method="post"><label for="fl-subscribe-email">Receive new work by email</label><div class="fl-email-controls"><input aria-describedby="fl-email-consent" autocomplete="email" id="fl-subscribe-email" name="email" placeholder="Your email address" required="" type="email"/><input name="embed" type="hidden" value="1"/><button type="submit">Subscribe</button></div><p id="fl-email-consent">New work and substantial updates. Confirm by email; unsubscribe at any time. Email delivery by <a href="https://buttondown.com/privacy">Buttondown</a>.</p></form><div class="fl-feed-choices" aria-label="RSS subscriptions"><a class="fl-feed-link" href="/stream/feed.xml"><span>Everything <small>Thoughts, photographs, and publications</small></span><span aria-hidden="true">↗</span></a><a class="fl-feed-link" href="/feed.xml"><span>Publications <small>Essays, research, fiction, and finished works</small></span><span aria-hidden="true">↗</span></a></div><details><summary>New to RSS?</summary><p>A feed reader gathers posts from sites you choose. Follow <a href="/stream/feed.xml">Everything</a> for the full stream, or <a href="/feed.xml">Publications</a> for finished works. You can also <a href="/stream/">read the stream here</a>.</p></details></div></section></div>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a8ece4976a604339bac4dbb72a6c5856"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+      <script src="/continuity/reader-continuity.js?v=2" defer></script>
+  </body>
+</html>

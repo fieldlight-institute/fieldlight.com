@@ -671,6 +671,19 @@
         "relational-cognition",
         "human-owned-intelligence"
       ]
+    },
+    {
+      "id": "FLW-0062",
+      "title": "Fieldlight Mesh: From Message Passing to Governed Work",
+      "url": "/writing/fieldlight-mesh-from-message-passing-to-governed-work/",
+      "changedAt": "2026-11-27T19:15:00-06:00",
+      "form": "implementation report",
+      "primaryThread": "local-intelligence",
+      "threads": [
+        "local-intelligence",
+        "governed-memory",
+        "human-owned-intelligence"
+      ]
     }
   ],
   "threads": [
@@ -714,7 +727,8 @@
         "FLW-0013",
         "FLW-0057",
         "FLW-0059",
-        "FLW-0060"
+        "FLW-0060",
+        "FLW-0062"
       ]
     },
     {
@@ -1442,6 +1456,15 @@
       "relation": "extends provider-independent authority into",
       "claim": "The Third Institution separates a represented intelligence and institutional continuity from the model provider, including provider withdrawal and authorized succession.",
       "basis": "The Third Institution, opening hypothetical; A vote with consequences; Intellectual lineage and references.",
+      "confidence": "high"
+    },
+    {
+      "id": "FLCX-043",
+      "from": "FLW-0009",
+      "to": "FLW-0062",
+      "relation": "records later implementation evidence in",
+      "claim": "The November record preserves the July review as a dated baseline, then adds Mella research recovery and a secure bidirectional SIL deployment between Astra and Lemur.",
+      "basis": "From Message Passing to Governed Work, From a message to an assignment; November 27: the secure Mesh connection.",
       "confidence": "high"
     }
   ],
