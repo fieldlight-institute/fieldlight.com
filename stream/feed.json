@@ -12,6 +12,21 @@
   ],
   "items": [
     {
+      "id": "https://fieldlight.com/writing/what-an-orchard-makes-possible/",
+      "url": "https://fieldlight.com/writing/what-an-orchard-makes-possible/",
+      "title": "What an Orchard Makes Possible",
+      "summary": "Inheritance, care, and the conditions that allow a life to keep producing possibilities.",
+      "authors": [
+        {
+          "name": "Anni McHenry",
+          "url": "https://fieldlight.com/#anni-mchenry"
+        }
+      ],
+      "image": "https://fieldlight.com/writing/what-an-orchard-makes-possible/share.png",
+      "date_published": "2026-12-02T00:00:00Z",
+      "content_text": "Inheritance, care, and the conditions that allow a life to keep producing possibilities."
+    },
+    {
       "id": "https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/",
       "url": "https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/",
       "title": "Fieldlight Mesh: From Message Passing to Governed Work",

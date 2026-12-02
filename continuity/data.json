@@ -684,6 +684,17 @@
         "governed-memory",
         "human-owned-intelligence"
       ]
+    },
+    {
+      "id": "FLW-0063",
+      "title": "What an Orchard Makes Possible",
+      "url": "/writing/what-an-orchard-makes-possible/",
+      "changedAt": "2026-12-02T12:00:00-06:00",
+      "form": "essay",
+      "primaryThread": "relational-cognition",
+      "threads": [
+        "relational-cognition"
+      ]
     }
   ],
   "threads": [
@@ -774,7 +785,8 @@
         "FLW-0027",
         "FLW-0028",
         "FLW-0060",
-        "FLW-0061"
+        "FLW-0061",
+        "FLW-0063"
       ]
     },
     {
