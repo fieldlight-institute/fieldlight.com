@@ -8,7 +8,7 @@ Systems: https://fieldlight.com/systems/
 Complete writing by Anni McHenry: https://fieldlight.com/writing/
 Reader Continuity — evidence-backed connection map across the public corpus: https://fieldlight.com/continuity/
 Story Worlds: https://fieldlight.com/story-worlds/
-Work with Fieldlight — research, build, commission, or invite: https://fieldlight.com/engage/
+- [Work with Anni](https://fieldlight.com/engage/): AI systems, strategy and delivery; executive experience, liberal-arts education, research and creative practice. Roles, substantial projects, research, commissions and invitations.
 Institute organization: https://github.com/fieldlight-institute
 Canonical public writing by Anni McHenry: https://github.com/annimch04/public-writing
 Reading feed: https://fieldlight.com/feed.xml
