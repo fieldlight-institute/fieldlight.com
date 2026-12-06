@@ -2,9 +2,17 @@ const MAX_PHOTOS = 8;
 const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
 const DB_NAME = 'fieldlight-publishing-desk';
 const DB_VERSION = 1;
+const DEFAULT_AUTHORS = [{ name: 'Anni McHenry', url: 'https://fieldlight.com/#anni-mchenry' }];
+
+export function authorsFromText(text, previous = DEFAULT_AUTHORS) {
+  return text.split(/\r?\n/).filter(name => name.trim()).map(name => {
+    const existing = previous.find(author => author.name === name.trim());
+    return existing ? { ...existing } : { name: name.trim() };
+  });
+}
 
 export function newDraft(uuid = () => crypto.randomUUID(), now = new Date().toISOString()) {
-  return { local_id: uuid(), client_id: uuid(), title: '', body: '', images: [], created_at: now, updated_at: now, published: false };
+  return { local_id: uuid(), client_id: uuid(), title: '', body: '', authors: structuredClone(DEFAULT_AUTHORS), images: [], created_at: now, updated_at: now, published: false };
 }
 
 export function hasContent(draft) {
@@ -14,6 +22,7 @@ export function hasContent(draft) {
 export function draftFromPost(post, uuid = () => crypto.randomUUID(), now = new Date().toISOString()) {
   return {
     ...newDraft(uuid, now), post_id: post.id, title: post.title || '', body: post.body || '',
+    authors: structuredClone(post.authors || DEFAULT_AUTHORS),
     images: (post.images || []).map(image => ({ path: image.path, alt: image.alt || '', url: image.url || `/${image.path.replace(/^\//, '')}` })),
     published_at: post.published_at, url: post.url, base_hash: post.content_hash, published: true,
   };
@@ -29,7 +38,7 @@ export async function publishPayload(draft) {
     }
     return { data: btoa(binary), alt: image.alt || '', mimeType: image.mimeType || image.blob.type, filename: image.filename || 'photo' };
   }));
-  return { ...(draft.post_id ? { id: draft.post_id } : {}), ...(draft.base_hash ? { base_hash: draft.base_hash } : {}), client_id: draft.client_id, title: draft.title.trim(), body: draft.body, images };
+  return { ...(draft.post_id ? { id: draft.post_id } : {}), ...(draft.base_hash ? { base_hash: draft.base_hash } : {}), client_id: draft.client_id, title: draft.title.trim(), body: draft.body, images, authors: structuredClone(draft.authors || DEFAULT_AUTHORS) };
 }
 
 export function openDraftStore(indexedDBFactory = indexedDB) {
@@ -76,7 +85,7 @@ export async function startComposer(publisher) {
   const $ = id => document.getElementById(id);
   const state = { draft: newDraft(), store: null, drafts: [], posts: [], connected: false, authenticated: false, locked: false, busy: false, saving: false, saveTimer: null, saveQueue: Promise.resolve(), previewUrls: [], storageError: false, checks: new Map() };
   const nodes = {
-    title: $('post-title'), body: $('post-body'), form: $('composer-form'), publish: $('publish-button'),
+    title: $('post-title'), body: $('post-body'), authors: $('post-authors'), form: $('composer-form'), publish: $('publish-button'),
     photos: $('photo-list'), files: $('photo-files'), draftStatus: $('draft-status'), message: $('publish-message'),
   };
 
@@ -197,6 +206,7 @@ export async function startComposer(publisher) {
     state.draft.source_saved = false;
     state.draft.title = nodes.title.value;
     state.draft.body = nodes.body.value;
+    state.draft.authors = authorsFromText(nodes.authors.value, state.draft.authors || DEFAULT_AUTHORS);
     state.draft.published = false;
     state.draft.updated_at = new Date().toISOString();
     message();
@@ -239,6 +249,7 @@ export async function startComposer(publisher) {
     state.draft = draft;
     nodes.title.value = draft.title;
     nodes.body.value = draft.body;
+    nodes.authors.value = (draft.authors || DEFAULT_AUTHORS).map(author => author.name).join('\n');
     renderPhotos(); updateButtons(); message();
     draftStatus(draft.published ? 'Published.' : draft.source_saved ? '' : hasContent(draft) || draft.post_id ? 'Draft saved on this device.' : 'Drafts stay on this device.');
     if (draft.source_saved) message('Saved. Publishing…');
@@ -358,6 +369,7 @@ export async function startComposer(publisher) {
 
   nodes.title.addEventListener('input', changed);
   nodes.body.addEventListener('input', changed);
+  nodes.authors.addEventListener('input', changed);
   $('add-photos').addEventListener('click', () => nodes.files.click());
   nodes.files.addEventListener('change', async () => {
     const files = [...nodes.files.files]; nodes.files.value = '';

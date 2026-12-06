@@ -33,6 +33,39 @@ class StreamTests(unittest.TestCase):
         (self.source / 'stream/posts/post-123.json').write_text(json.dumps(post))
         return post
 
+    def test_guest_credit_reaches_page_cards_and_both_feed_formats(self):
+        authors = [{'name': 'Codex'}, {'name': 'Guest & <friend>', 'url': 'https://example.org/'}]
+        self.post(authors=authors, authoring='fieldlight-composer')
+        outputs, _, _ = stream.build_outputs(SITE, self.source)
+        item = next(x for x in json.loads(outputs['stream/feed.json'])['items'] if x.get('_fieldlight_content_hash') and '/stream/posts/' in x['url'])
+        self.assertEqual(item['authors'], authors)
+        page = outputs['stream/posts/post-123/index.html'].decode()
+        self.assertIn('<meta name="author" content="Codex, Guest &amp; &lt;friend&gt;">', page)
+        self.assertNotIn('Anni McHenry', page)
+        for name in ['stream/index.html', 'stream/posts/post-123/index.html']:
+            self.assertIn('By Codex, Guest &amp; &lt;friend&gt;', outputs[name].decode())
+        rss = next(x for x in ET.fromstring(outputs['stream/feed.xml']).findall('./channel/item') if x.findtext('link') == item['url'])
+        self.assertEqual([x.text for x in rss.findall(f'{{{stream.DC}}}creator')], [a['name'] for a in authors])
+        self.assertIsNone(rss.find('author'))  # No invented email or owner email for a guest.
+
+    def test_legacy_credit_default_and_explicit_invalid_credit(self):
+        self.post()
+        items, _ = stream.read_posts(self.source)
+        self.assertEqual(items[0]['authors'], [stream.AUTHOR])
+        for authors in [[], None, 'Codex', [{'name': ''}], [{'name': 'A\nB'}], [{'name': 'Guest', 'url': 'javascript:alert(1)'}], [{'name': 'Guest', 'private_note': 'not public'}]]:
+            self.post(authors=authors)
+            with self.subTest(authors=authors), self.assertRaises(ValueError):
+                stream.read_posts(self.source)
+
+    def test_credit_changes_are_part_of_exact_version_hash(self):
+        original = self.post(authoring='fieldlight-composer')
+        old_hash = stream.composer_content_hash(original)
+        changed = {**original, 'authors': [{'name': 'Codex'}], 'content_hash': old_hash}
+        self.post(**changed)
+        items, _ = stream.read_posts(self.source)
+        self.assertNotEqual(items[0]['_fieldlight_content_hash'], old_hash)
+        self.assertEqual(items[0]['_fieldlight_content_hash'], stream.composer_content_hash(changed))
+
     def test_empty_source_contains_only_existing_publications(self):
         outputs, count, publications = stream.build_outputs(SITE, self.source)
         self.assertEqual(count, 0)

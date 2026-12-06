@@ -33,11 +33,27 @@ function fromBase64(value, maximum = MAX_BYTES) {
 }
 const jsonBytes = value => encoder.encode(JSON.stringify(value, null, 2) + '\n');
 function publicPost(record) { return { ...record, url: `${SITE}/stream/posts/${record.id}/` }; }
+export function validateAuthors(authors) {
+  if (!Array.isArray(authors) || authors.length < 1 || authors.length > 8) fail('Credit one to eight authors.');
+  return authors.map(author => {
+    if (!author || typeof author !== 'object' || Array.isArray(author) || Object.keys(author).some(key => !['name', 'url'].includes(key))) fail('Use an author name and optional profile URL.');
+    if (typeof author.name !== 'string' || !author.name.trim() || author.name.length > 120 || /[\x00-\x1f\x7f]/.test(author.name)) fail('Each author needs a one-line name of up to 120 characters.');
+    const value = { name: author.name.trim() };
+    if (Object.hasOwn(author, 'url')) {
+      let url;
+      try { url = new URL(author.url); } catch { fail('Use a public HTTP(S) author profile URL.'); }
+      if (typeof author.url !== 'string' || !['https:', 'http:'].includes(url.protocol) || !url.hostname || url.username || url.password || /[\s\x00-\x1f\x7f]/.test(author.url)) fail('Use a public HTTP(S) author profile URL.');
+      value.url = author.url;
+    }
+    return value;
+  });
+}
 function validRecord(record, id) {
   if (!record || record.id !== id || !POST_ID.test(id) || typeof record.body !== 'string' ||
       (record.title !== undefined && typeof record.title !== 'string') || !Array.isArray(record.images) ||
       record.images.some(image => !image || typeof image.path !== 'string' || typeof image.alt !== 'string') || typeof record.published_at !== 'string' ||
       Number.isNaN(Date.parse(record.published_at))) fail('The saved post could not be read.');
+  if (Object.hasOwn(record, 'authors')) validateAuthors(record.authors);
   return record;
 }
 
@@ -208,6 +224,7 @@ export function createPublisher(options = {}) {
   const contentDigest = record => digest(encoder.encode(JSON.stringify({
     title: record.title || '', body: record.body,
     images: record.images.map(image => ({ path: image.path, alt: image.alt })),
+    ...(Object.hasOwn(record, 'authors') ? { authors: validateAuthors(record.authors) } : {}),
   })));
   async function normalizeRecord(record, id) {
     validRecord(record, id);
@@ -289,7 +306,10 @@ export function createPublisher(options = {}) {
             const path = `stream/media/${id}/${name}`; uploads.set(path, cleaned.bytes); images.push({ path, alt });
           }
         }
-        const contentHash = await contentDigest({ title, body, images });
+        // Omitted credit in a caller payload must not erase a saved guest credit.
+        const credit = Object.hasOwn(payload, 'authors') ? { authors: validateAuthors(payload.authors) }
+          : prior?.record.authors ? { authors: validateAuthors(prior.record.authors) } : {};
+        const contentHash = await contentDigest({ title, body, images, ...credit });
         if (prior?.record.content_hash === contentHash) {
           for (const path of uploads.keys()) await verifyMedia(current.tree, path);
           return saved(prior.record);
@@ -300,7 +320,7 @@ export function createPublisher(options = {}) {
         if (Number.isNaN(Date.parse(stamp))) fail('The publication date could not be read.');
         const record = { id, authoring: AUTHORING, published_at: prior?.record.published_at || stamp,
           updated_at: prior && Date.parse(stamp) < Date.parse(prior.record.updated_at || prior.record.published_at) ? prior.record.updated_at || prior.record.published_at : stamp,
-          ...(title ? { title } : {}), body, images,
+          ...(title ? { title } : {}), body, images, ...credit,
           source_url: `https://github.com/${REPO}/blob/main/stream/posts/${id}.json`, content_hash: contentHash };
         // No remote write occurs until all text, images, ownership and conflicts pass.
         const blobs = [];

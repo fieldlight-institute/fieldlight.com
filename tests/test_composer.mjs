@@ -115,7 +115,21 @@ test('publishing sends only authoring fields, never local draft or connection st
   draft.preview_url = 'blob:local-only';
   draft.connection = { token: 'test-only-not-a-real-credential' };
   const payload = await publishPayload(draft);
-  assert.deepEqual(Object.keys(payload).sort(), ['body', 'client_id', 'images', 'title']);
+  assert.deepEqual(Object.keys(payload).sort(), ['authors', 'body', 'client_id', 'images', 'title']);
   assert.equal(JSON.stringify(payload).includes('test-only-not-a-real-credential'), false);
   assert.equal(JSON.stringify(payload).includes('blob:local-only'), false);
+});
+
+
+test('guest and shared credits survive editing, draft recovery and publication payloads', async () => {
+  const original = post(); original.authors = [{ name: 'Codex' }, { name: 'Guest', url: 'https://example.org/' }];
+  const draft = draftFromPost(original, uuids(), NOW);
+  const recovered = structuredClone(draft);
+  const sent = await publishPayload(recovered);
+  assert.deepEqual(sent.authors, original.authors);
+  sent.authors[0].name = 'Changed';
+  assert.equal(original.authors[0].name, 'Codex');
+  assert.equal(recovered.authors[0].name, 'Codex');
+  delete recovered.authors; // Older saved drafts retain the owner default.
+  assert.equal((await publishPayload(recovered)).authors[0].name, 'Anni McHenry');
 });

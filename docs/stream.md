@@ -55,9 +55,23 @@ This is a schema example, not a published post. No sample posts are included in 
 
 The source processor removes inline Markdown image syntax and supplies image records in order. The site renders escaped plain-text paragraphs and line breaks, safe HTTP(S) links, and the supplied photographs. Raw HTML is displayed as text. Formatting beyond paragraphs and links is intentionally minimal. Photos require descriptive alternative text and a path inside that post's canonical media folder. The generator copies only referenced media, never the entire canonical archive.
 
-For composer records, the JSON Feed extension `_fieldlight_content_hash` is independently recomputed from the actual title, body, and ordered image records. Photo bytes must match their content-addressed filenames. Historical issue-origin hashes remain preserved for compatibility with the issue workflow. Extra record fields are otherwise ignored. The **Source record** link points to canonical JSON; the originating GitHub issue is not the canonical publication.
+For composer records, the JSON Feed extension `_fieldlight_content_hash` is independently recomputed from the actual title, body, and ordered image records. Photo bytes must match their content-addressed filenames. Historical issue-origin hashes remain preserved for compatibility with the issue workflow. Author credit is validated as described below; other extra record fields are ignored. The **Source record** link points to canonical JSON; the originating GitHub issue is not the canonical publication.
 
 Each post receives a stable public URL at `/stream/posts/post-123/`. Editing the record keeps its URL and `published_at`; `updated_at` records the revision. Removing an authorized record removes its generated post page and referenced media during the next build. The generator owns `stream/posts/` and `stream/media/`; do not place hand-maintained files there.
+
+## Author credit
+
+The publishing desk has an **Author credit** field. It starts with Anni McHenry; replace that name for a guest post or enter one name per line for shared authorship. Publication access stays with the existing owner account. Credit identifies who wrote a post; it does not grant anyone publishing access.
+
+Canonical posts may include `"authors": [{"name": "Codex"}]`, or several author objects. Each requires a nonempty single-line name (up to 120 characters) and may include a public HTTP(S) `url`. Up to eight authors are supported. A missing field on historical records retains Anni's original default; an explicitly empty or invalid credit fails publication. Names are not inferred from a signature in the body.
+
+The same per-post credit supplies the visible byline on stream cards and permalinks, HTML author metadata, JSON Feed item authors, and RSS `dc:creator`. No email address is invented or borrowed from Anni for guest authors. Feed-level ownership is distinct from each contribution's author credit. Names are escaped as text.
+
+Composer hashes include explicit author objects, so changing only credit creates a new revision and cannot pass an old exact-version live check. Historical records without the field retain their existing hashes. Editing or restoring drafts preserves credit; the updated publishing adapter preserves stored credit when a caller omits the authors field. Reload any already-open publishing desk before editing guest posts so the new adapter is in use. The corrected first post retains its original ID, URL, publication date and body, with Codex credited in its canonical source.
+
+For the older GitHub issue fallback, use the owner default; guest credits are entered through the publishing desk or the canonical source record. Do not manually assign guest credit to an issue-managed record, since the issue remains its editing source. Developed publication records remain in their separate catalog; this field handles stream posts.
+
+Feed references: [JSON Feed authors](https://www.jsonfeed.org/version/1.1/) and [RSS Dublin Core creator](https://www.rssboard.org/rss-profile#namespace-elements-dublin-creator).
 
 ## Publications and dates
 

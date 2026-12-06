@@ -22,6 +22,8 @@ ATOM = 'http://www.w3.org/2005/Atom'
 CONTENT = 'http://purl.org/rss/1.0/modules/content/'
 ET.register_namespace('atom', ATOM)
 ET.register_namespace('content', CONTENT)
+DC = 'http://purl.org/dc/elements/1.1/'
+ET.register_namespace('dc', DC)
 
 
 def json_bytes(value):
@@ -44,6 +46,33 @@ def date_label(value):
 
 def safe_url(value):
     return isinstance(value, str) and urlsplit(value).scheme in {'https', 'http'} and bool(urlsplit(value).netloc)
+
+
+def post_authors(post):
+    # Missing means the historical owner default; an explicitly empty or invalid
+    # credit must fail rather than silently assigning the work to Anni.
+    authors = post.get('authors', [AUTHOR])
+    if not isinstance(authors, list) or not 1 <= len(authors) <= 8:
+        raise ValueError('Credit one to eight authors')
+    result = []
+    for author in authors:
+        if not isinstance(author, dict) or set(author) - {'name', 'url'}:
+            raise ValueError('Author records support name and optional profile URL')
+        name = author.get('name')
+        if not isinstance(name, str) or not name.strip() or len(name) > 120 or re.search(r'[\x00-\x1f\x7f]', name):
+            raise ValueError('Author names must be one line of 1–120 characters')
+        value = {'name': name.strip()}
+        if 'url' in author:
+            url = author['url']
+            if not safe_url(url) or re.search(r'[\s\x00-\x1f\x7f]', url) or urlsplit(url).username or urlsplit(url).password:
+                raise ValueError('Author profile must be a public HTTP(S) URL')
+            value['url'] = url
+        result.append(value)
+    return result
+
+
+def author_names(item):
+    return ', '.join(author['name'] for author in item['authors'])
 
 
 class PageMetadata(HTMLParser):
@@ -193,6 +222,8 @@ def composer_content_hash(post):
     """Match the browser's UTF-8 JSON.stringify payload, independently of stored hashes."""
     value = {'title': post.get('title', ''), 'body': post['body'],
              'images': [{'path': image['path'], 'alt': image['alt']} for image in post['images']]}
+    if 'authors' in post:
+        value['authors'] = post_authors(post)
     # JSON.stringify escapes lone surrogates but leaves ordinary Unicode intact.
     encoded = json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8', 'backslashreplace')
     return hashlib.sha256(encoded).hexdigest()
@@ -245,7 +276,7 @@ def read_posts(source):
         item = {
             'id': url, 'url': url, 'date_published': published, 'date_modified': updated,
             'content_html': post_content(body, images, absolute=True),
-            'content_text': body, 'authors': [AUTHOR],
+            'content_text': body, 'authors': post_authors(post),
             '_kind': 'post', '_post_id': post_id, '_source_url': source_url,
             '_body_html': post_content(body, images),
             '_issue_url': post.get('issue_url'),
@@ -267,7 +298,7 @@ def read_posts(source):
 def feed_json(baseline, items, *, everything):
     result = {key: deepcopy(value) for key, value in baseline.items() if key != 'items'}
     if everything:
-        result.update(title='Fieldlight — Everything', home_page_url=ORIGIN + '/stream/', feed_url=ORIGIN + '/stream/feed.json', description='Short posts, photographs, essays, research, and fiction by Anni McHenry.', authors=[AUTHOR])
+        result.update(title='Fieldlight — Everything', home_page_url=ORIGIN + '/stream/', feed_url=ORIGIN + '/stream/feed.json', description='Short posts, photographs, essays, research, and fiction from Fieldlight.', authors=[AUTHOR])
     result['items'] = [{key: deepcopy(value) for key, value in item.items() if not key.startswith('_') or key == '_fieldlight_content_hash'} for item in items]
     return json_bytes(result)
 
@@ -276,7 +307,7 @@ def rss_feed(baseline, items, *, everything):
     root = ET.Element('rss', {'version': '2.0'})
     channel = ET.SubElement(root, 'channel')
     title = 'Fieldlight — Everything' if everything else baseline['title']
-    description = 'Short posts, photographs, essays, research, and fiction by Anni McHenry.' if everything else baseline['description']
+    description = 'Short posts, photographs, essays, research, and fiction from Fieldlight.' if everything else baseline['description']
     for key, value in [('title', title), ('link', ORIGIN + '/stream/' if everything else baseline['home_page_url']), ('description', description), ('language', 'en-us')]:
         ET.SubElement(channel, key).text = value
     ET.SubElement(channel, f'{{{ATOM}}}link', {'href': ORIGIN + ('/stream/feed.xml' if everything else '/feed.xml'), 'rel': 'self', 'type': 'application/rss+xml'})
@@ -291,6 +322,8 @@ def rss_feed(baseline, items, *, everything):
             ET.SubElement(entry, 'pubDate').text = old.get('pubDate') or format_datetime(date_value(item['date_published']).astimezone(timezone.utc))
         if old.get('author'):
             ET.SubElement(entry, 'author').text = old['author']
+        for author in item.get('authors', []):
+            ET.SubElement(entry, f'{{{DC}}}creator').text = author['name']
         if item['_kind'] == 'post':
             ET.SubElement(entry, 'description').text = item['content_html']
             ET.SubElement(entry, f'{{{CONTENT}}}encoded').text = item['content_html']
@@ -320,9 +353,10 @@ def card(item, view='everything', *, individual=False):
             image = f'<a class="stream-publication-image" href="{url}" tabindex="-1" aria-hidden="true"><img src="{escape(item["image"], quote=True)}" alt="" loading="lazy" decoding="async"></a>'
         content = '<div class="stream-publication-copy">' + title_html + f'<p>{escape(item.get("summary", ""))}</p>' + f'<a class="stream-read" href="{url}">Read the publication <span aria-hidden="true">↗</span></a></div>' + image
         footer = ''
+    byline = f'<span class="stream-byline">By {escape(author_names(item))}</span>' if kind == 'post' else ''
     hidden = ' hidden' if kind == 'post' and view == 'publications' else ''
     post_id = f' id="{item["_post_id"]}"' if kind == 'post' else ''
-    return f'<article class="stream-card stream-card--{kind}" data-kind="{kind}"{post_id}{hidden}><div class="stream-meta"><span>{"Post" if kind == "post" else "Publication"}</span>{date_html}</div><div class="stream-card-content">{content}</div>' + (f'<footer class="stream-post-footer">{footer}</footer>' if footer else '') + '</article>'
+    return f'<article class="stream-card stream-card--{kind}" data-kind="{kind}"{post_id}{hidden}><div class="stream-meta"><span>{"Post" if kind == "post" else "Publication"}</span>{date_html}{byline}</div><div class="stream-card-content">{content}</div>' + (f'<footer class="stream-post-footer">{footer}</footer>' if footer else '') + '</article>'
 
 
 def render(template, replacements):
@@ -348,7 +382,7 @@ def build_outputs(site, source):
         visible = len(items) if view == 'everything' else len(publications)
         outputs[location] = render(template, {
             'TITLE': 'Fieldlight — ' + ('Everything' if view == 'everything' else 'Publications'),
-            'DESCRIPTION': 'Short posts, photographs, essays, research, and fiction by Anni McHenry.',
+            'DESCRIPTION': 'Short posts, photographs, essays, research, and fiction from Fieldlight.',
             'CANONICAL': ORIGIN + path, 'VIEW': view,
             'EVERYTHING_CURRENT': ' aria-current="page"' if view == 'everything' else '',
             'PUBLICATIONS_CURRENT': ' aria-current="page"' if view == 'publications' else '',
@@ -359,8 +393,9 @@ def build_outputs(site, source):
     for post in posts:
         title = post.get('title') or 'Post from ' + date_label(post['date_published'])
         outputs[f'stream/posts/{post["_post_id"]}/index.html'] = render(post_template, {
-            'TITLE': escape(title + ' | Fieldlight', quote=True), 'DESCRIPTION': escape(post['content_text'][:250] or 'A photograph by Anni McHenry.', quote=True),
+            'TITLE': escape(title + ' | Fieldlight', quote=True), 'DESCRIPTION': escape(post['content_text'][:250] or 'A photograph by ' + author_names(post) + '.', quote=True),
             'CANONICAL': post['url'], 'CARD': card(post, individual=True),
+            'AUTHOR_NAMES': escape(author_names(post), quote=True),
             'IMAGE_META': f'<meta property="og:image" content="{escape(post["image"], quote=True)}">' if post.get('image') else '',
         })
     outputs.update({

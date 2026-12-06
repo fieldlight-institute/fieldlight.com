@@ -1,5 +1,5 @@
 // Only the public editor shell is cached. Posts, credentials, and publishing requests never enter this cache.
-const CACHE_NAME = 'fieldlight-post-shell-v2';
+const CACHE_NAME = 'fieldlight-post-shell-v3';
 const SHELL = ['/post/', '/post/index.html', '/post/post.css', '/post/composer.js', '/post/publisher.js', '/post/connection.js', '/post/manifest.webmanifest', '/styles.css?v=38', '/assets/fieldlight-burst-touch.png', '/assets/fieldlight-burst-48.png'];
 const SHELL_URLS = new Set(SHELL.map(path => new URL(path, self.location.origin).href));
 

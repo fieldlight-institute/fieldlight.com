@@ -261,3 +261,39 @@ test('canonical hash normalizes image object key order and agrees with the gener
   const { publisher } = setup([[`stream/posts/${ID}.json`, value]]); await connect(publisher);
   assert.equal((await publisher.listPosts()).posts[0].content_hash, '666126a1e8e6a66c0020f3af8f81630a8e9f5dc1d08fb8a0839418b98d5b32b6');
 });
+
+
+test('author-only edits are revisions; retries and live checks require the new credit', async () => {
+  const prior = record(), { repo, publisher } = setup([[`stream/posts/${ID}.json`, prior]]); await connect(publisher);
+  const authors = [{ name: 'Codex' }, { name: 'Guest', url: 'https://example.org/' }];
+  const input = payload({ id: ID, base_hash: prior.content_hash, title: '', body: prior.body, authors });
+  const saved = await publisher.publish(input);
+  assert.deepEqual(repo.post().authors, authors);
+  assert.equal(saved.post.published_at, prior.published_at);
+  assert.notEqual(saved.post.content_hash, prior.content_hash);
+  repo.live = [{ id: saved.post.url, url: saved.post.url, _fieldlight_content_hash: prior.content_hash }];
+  assert.equal(await publisher.checkLive(saved.post), false);
+  repo.live[0]._fieldlight_content_hash = saved.post.content_hash;
+  assert.equal(await publisher.checkLive(saved.post), true);
+  const count = writes(repo).length;
+  assert.equal((await publisher.publish(input)).post.content_hash, saved.post.content_hash);
+  assert.equal(writes(repo).length, count);
+  const changed = await publisher.publish(payload({ id: ID, base_hash: saved.post.content_hash, body: 'Later edit from an older editor' }));
+  assert.deepEqual(changed.post.authors, authors);
+});
+
+test('invalid explicit author credit fails before any source writes', async () => {
+  const { repo, publisher } = setup(); await connect(publisher);
+  for (const authors of [[], null, 'Codex', [{ name: '' }], [{ name: 'A\nB' }], [{ name: 'Guest', url: 'javascript:alert(1)' }], [{ name: 'Guest', url: 'https://user:password@example.org/' }], [{ name: 'Guest', private_note: 'not public' }]]) {
+    await assert.rejects(publisher.publish(payload({ authors })), /author|name|Credit|profile/i);
+  }
+  assert.equal(writes(repo).length, 0);
+});
+
+test('manual credit changes with a stale stored hash cannot be overwritten by an older editor', async () => {
+  const prior = record();
+  const changed = { ...prior, authors: [{ name: 'Codex' }] };
+  const { repo, publisher } = setup([[`stream/posts/${ID}.json`, changed]]); await connect(publisher);
+  await assert.rejects(publisher.publish(payload({ id: ID, base_hash: prior.content_hash })), /changed since/);
+  assert.equal(writes(repo).length, 0);
+});

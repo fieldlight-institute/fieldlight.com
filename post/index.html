@@ -63,6 +63,11 @@
       <input id="post-title" class="title-input" name="title" type="text" maxlength="180" placeholder="Title (optional)" autocomplete="off" disabled>
       <label class="visually-hidden" for="post-body">Post</label>
       <textarea id="post-body" class="body-input" name="body" placeholder="A sentence, a photograph, a thought…" rows="7" maxlength="10000" disabled></textarea>
+      <div class="author-credit">
+        <label for="post-authors">Author credit</label>
+        <textarea id="post-authors" name="authors" rows="1" maxlength="968" required aria-describedby="author-help" disabled>Anni McHenry</textarea>
+        <p id="author-help">Who wrote this? Use one name per line for shared authorship. This credit appears on the post and in feeds.</p>
+      </div>
       <div id="photo-list" class="photo-list"></div>
       <div class="composer-actions">
         <button id="add-photos" type="button" class="photo-button" disabled><span aria-hidden="true">＋</span> Add photos</button>
