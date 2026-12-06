@@ -106,13 +106,15 @@ Search Console reports activity within Google Search. It is not a complete traff
 
 - `sitemap.xml` is the canonical inventory of public site pages submitted to Search Console.
 - `robots.txt` permits crawling and points search engines to the sitemap.
-- `scripts/generate-sitemap.sh` rebuilds the sitemap from the site's HTML reading surfaces.
+- Every deployment rebuilds `sitemap.xml` automatically, using per-page Git modification dates. `scripts/generate-sitemap.sh` uses that same implementation for a manual refresh.
+- `scripts/check-search-discovery.py` blocks publication if public pages are missing from the sitemap, lack self-canonical URLs or titles, are marked noindex in the sitemap, or have no crawlable link path from the homepage.
 - Google verification files are excluded from the sitemap.
 
-Run the sitemap generator whenever a public HTML page is added, moved, or removed:
+Deployment updates the sitemap whenever a public page is added, moved or removed. For a manual pre-publication check:
 
 ```sh
 ./scripts/generate-sitemap.sh
+python3 scripts/check-search-discovery.py
 ```
 
 The sitemap and robots file were first added as part of the Fieldlight identity and search-discovery pass on July 30, 2026.

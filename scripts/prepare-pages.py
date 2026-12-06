@@ -142,6 +142,7 @@ def build(site, source, manifest, package):
     run(site, sys.executable, 'scripts/build-stream.py', '--source', str(source), '--manifest', str(manifest))
     owned = validate_manifest(json.loads(manifest.read_text()))
     update_sitemap(site, source, owned)
+    run(site, sys.executable, 'scripts/check-search-discovery.py')
     run(site, sys.executable, 'scripts/build-stream.py', '--source', str(source), '--check')
     run(site, sys.executable, 'scripts/check-reader-continuity.py')
     run(site, sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_*.py')
