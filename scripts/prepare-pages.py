@@ -19,6 +19,12 @@ PUBLIC_SUFFIXES = {'.html', '.css', '.js', '.json', '.xml', '.txt', '.ico', '.sv
 PRIVATE_PARTS = {'scripts', 'tests', 'docs', 'templates', '__pycache__', 'node_modules'}
 GENERATED_PATH = re.compile(r'(?:feed\.(?:json|xml)|stream/(?:index\.html|feed\.(?:json|xml)|publications/index\.html|posts/post-[1-9][0-9]*/index\.html|media/post-[1-9][0-9]*/[^/]+))\Z')
 SITEMAP = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+# Mella is a remote service, never a browser-delivered model or private store.
+MELLA_PUBLIC_FILES = {'mella/index.html', 'mella/mella.css', 'mella/mella.js',
+                      'mella/encounter.json', 'mella/discovery-links.css'}
+PRIVATE_MODEL_SUFFIXES = {'.gguf', '.safetensors', '.ckpt', '.pt', '.pth', '.onnx',
+                          '.sqlite', '.sqlite3', '.pem'}
+
 
 
 def git(site, *args):
@@ -67,6 +73,9 @@ def public_file(relative):
 
 def public_files(site):
     files = git(site, 'ls-files', '-z').split('\0')
+    for relative in files:
+        if (relative.startswith('mella/') and relative not in MELLA_PUBLIC_FILES) or PurePosixPath(relative).suffix.lower() in PRIVATE_MODEL_SUFFIXES:
+            raise ValueError(f'Private Mella/model material is not a website asset: {relative}')
     return sorted(relative for relative in files if relative and public_file(relative) and (site / relative).is_file())
 
 

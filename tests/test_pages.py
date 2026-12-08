@@ -49,6 +49,18 @@ class PagesTests(unittest.TestCase):
         self.assertEqual(marker['site_revision'], pages.revision(self.site))
         self.assertTrue(all('DO NOT SHIP' not in p.read_text() for p in target.rglob('*') if p.is_file()))
 
+    def test_mella_private_state_and_model_files_stop_public_packaging(self):
+        self.commit_files({'index.html': 'Public', 'stream/index.html': 'Stream', 'mella/index.html': 'Mella', 'mella/encounter.json': '{"available":false}'})
+        self.assertIn('mella/index.html', pages.public_files(self.site))
+        for name in ['mella/private-state.json', 'assets/model.gguf', 'assets/signing.pem']:
+            target = self.site / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text('PRIVATE FIXTURE')
+            subprocess.run(['git', '-C', str(self.site), 'add', name], check=True)
+            with self.assertRaisesRegex(ValueError, 'not a website asset'):
+                pages.public_files(self.site)
+            subprocess.run(['git', '-C', str(self.site), 'rm', '-f', name], check=True, stdout=subprocess.DEVNULL)
+
     def test_identical_revisions_skip_but_missing_failed_or_forced_runs_retry(self):
         marker = {'version': 1, 'site_revision': 'site-a', 'source_revision': 'source-a'}
         self.assertFalse(pages.needs_deployment('site-a', 'source-a', marker))
