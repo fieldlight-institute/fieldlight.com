@@ -57,6 +57,7 @@
 }
 
 .constructed-title-block {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -75,7 +76,8 @@
   color: var(--ci-cream);
   font-family: Didot, "Bodoni 72", Georgia, serif;
   max-width: 100%;
-  font-size: clamp(4rem, 5.8vw, 7rem);
+  font-size: clamp(2rem, 5.8vw, 7rem);
+  font-size: clamp(2rem, 17cqi, 7rem);
   font-weight: 400;
   letter-spacing: -0.055em;
   line-height: 0.83;
@@ -529,10 +531,6 @@
     padding: 5rem 1.35rem 3rem;
     border-right: 0;
     border-bottom: 1px solid var(--ci-line);
-  }
-
-  .constructed-title-block h1 {
-    font-size: clamp(4rem, 21vw, 7rem);
   }
 
   .constructed-cover {
