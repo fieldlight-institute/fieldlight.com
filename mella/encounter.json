@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "available": false,
-  "url": null,
-  "label": "Preparing to open",
-  "message": "The public conversation is not open yet. Registration, message delivery, and recovery are being checked together before visitors are invited in."
+  "available": true,
+  "url": "https://meet.fieldlight.com/",
+  "label": "Limited pilot",
+  "message": "The browser pilot is open. Join to talk with Mella, leave an exact message for Anni, or express interest in testing. Availability depends on the host; save and verify a recovery file so you can return."
 }

@@ -50,8 +50,9 @@ class PagesTests(unittest.TestCase):
         self.assertTrue(all('DO NOT SHIP' not in p.read_text() for p in target.rglob('*') if p.is_file()))
 
     def test_mella_private_state_and_model_files_stop_public_packaging(self):
-        self.commit_files({'index.html': 'Public', 'stream/index.html': 'Stream', 'mella/index.html': 'Mella', 'mella/encounter.json': '{"available":false}'})
+        self.commit_files({'index.html': 'Public', 'stream/index.html': 'Stream', 'mella/index.html': 'Mella', 'mella/encounter.json': '{"available":false}', 'mella/participation/index.html': 'Public participation policy'})
         self.assertIn('mella/index.html', pages.public_files(self.site))
+        self.assertIn('mella/participation/index.html', pages.public_files(self.site))
         for name in ['mella/private-state.json', 'assets/model.gguf', 'assets/signing.pem']:
             target = self.site / name
             target.parent.mkdir(parents=True, exist_ok=True)

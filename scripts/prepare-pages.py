@@ -21,7 +21,8 @@ GENERATED_PATH = re.compile(r'(?:feed\.(?:json|xml)|stream/(?:index\.html|feed\.
 SITEMAP = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 # Mella is a remote service, never a browser-delivered model or private store.
 MELLA_PUBLIC_FILES = {'mella/index.html', 'mella/mella.css', 'mella/mella.js',
-                      'mella/encounter.json', 'mella/discovery-links.css'}
+                      'mella/encounter.json', 'mella/discovery-links.css',
+                      'mella/participation/index.html'}
 PRIVATE_MODEL_SUFFIXES = {'.gguf', '.safetensors', '.ckpt', '.pt', '.pth', '.onnx',
                           '.sqlite', '.sqlite3', '.pem'}
 
