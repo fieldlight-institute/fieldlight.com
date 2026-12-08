@@ -151,6 +151,11 @@
 .rs-count-grid div { min-height: 235px; padding: 26px; border-right: 1px solid rgba(245,239,226,0.22); border-bottom: 1px solid rgba(245,239,226,0.22); }
 .rs-count-grid strong { display: block; color: var(--rs-gold); font-family: Georgia, "Times New Roman", serif; font-size: clamp(46px, 5vw, 72px); font-weight: 400; }
 .rs-count-grid p { margin: 48px 0 0; color: rgba(245,239,226,0.78); line-height: 1.55; }
+/* Evidence cards on white need their own contrast, separate from dark counts. */
+.rs-proposition .rs-count-grid,
+.rs-proposition .rs-count-grid div { border-color: var(--rs-line); }
+.rs-proposition .rs-count-grid strong { color: #966d16; }
+.rs-proposition .rs-count-grid p { color: #53636a; }
 .rs-state-grid { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 36px; }
 .rs-source-state { padding: 20px; border-top: 1px solid rgba(245,239,226,0.22); }
 .rs-source-state strong { display: block; margin-top: 16px; color: var(--rs-paper); font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 400; }
