@@ -35,7 +35,7 @@ Cloudflare Web Analytics provides aggregate information about readership and sit
 - Cloudflare account access is connected through the site owner's GitHub account.
 - The Web Analytics property is `fieldlight.com`.
 - The public site token is `a8ece4976a604339bac4dbb72a6c5856`.
-- Every HTML page includes the Cloudflare beacon immediately before its closing `body` tag.
+- Every public reading page includes the Cloudflare beacon immediately before its closing `body` tag. Author tools and exact ownership-verification files are excluded.
 - The beacon is loaded from `https://static.cloudflareinsights.com/beacon.min.js`.
 - The analytics disclosure appears on the homepage and in the Fieldlight Institute footer.
 - The initial site-wide installation is recorded in commit `536a466`.
@@ -61,7 +61,7 @@ The site token is intentionally public: it is delivered to every reader's browse
 
 ### Maintenance when adding a page
 
-Every new HTML page must include this immediately before `</body>`:
+Every new public reading page must include this immediately before `</body>`:
 
 ```html
 <!-- Cloudflare Web Analytics -->
@@ -69,12 +69,23 @@ Every new HTML page must include this immediately before `</body>`:
 <!-- End Cloudflare Web Analytics -->
 ```
 
-To confirm complete coverage, compare the two counts below. They must match. The Google ownership-verification file is intentionally excluded because its contents must remain exactly as Google issued them:
+Every deployment runs a coverage check after generation. It rejects missing or duplicate beacons and incorrect site identifiers. Author tools under `post/`, internal templates and Google ownership-verification files are excluded; verification files must remain exactly as issued:
 
 ```sh
-rg --files -g '*.html' -g '!google*.html' | wc -l
-rg -l 'a8ece4976a604339bac4dbb72a6c5856' -g '*.html' -g '!google*.html' | wc -l
+python3 scripts/check-web-analytics.py
 ```
+
+### December 11, 2026 — Mella coverage repair
+
+The Mella landing and participation-policy pages were published without the
+existing beacon. Both now include the same aggregate measurement as the other
+public reading pages. The deployment check prevents a new reading page from
+silently omitting it again. This does not reconstruct previously unmeasured views.
+
+The separate `meet.fieldlight.com` conversation service is not part of this
+coverage check. This repair adds no conversation analytics, message contents,
+participant identifiers or new tracking service, and changes no service privacy
+or Content Security Policy settings.
 
 ## Google Search Console
 
