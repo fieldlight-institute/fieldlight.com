@@ -154,6 +154,7 @@ def build(site, source, manifest, package):
     update_sitemap(site, source, owned)
     run(site, sys.executable, 'scripts/check-search-discovery.py')
     run(site, sys.executable, 'scripts/check-web-analytics.py')
+    run(site, sys.executable, 'scripts/check-navigation.py')
     run(site, sys.executable, 'scripts/build-stream.py', '--source', str(source), '--check')
     run(site, sys.executable, 'scripts/check-reader-continuity.py')
     run(site, sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_*.py')

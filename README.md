@@ -35,3 +35,9 @@ Canonical Markdown for Anni McHenry's public writing remains in [`annimch04/publ
 Fieldlight uses Cloudflare Web Analytics for privacy-preserving aggregate site traffic and Google Search Console for Google Search visibility. Google Analytics is not installed.
 
 See [`docs/measurement.md`](docs/measurement.md) for configuration and maintenance details.
+
+## Site navigation
+
+Mella belongs in the top navigation on every reader and author-tool page. Story Worlds remains available from Writing rather than occupying a main-menu slot. Bespoke article layouts retain their design but must include the Mella link in their header. Stream templates follow the same rule.
+
+`python3 scripts/check-navigation.py` audits every publishable HTML page and the stream templates. Publication runs this check before packaging, so a missing Mella link or an old Story Worlds menu blocks deployment. The Google ownership-verification file is not a page and is excluded.
