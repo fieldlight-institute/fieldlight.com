@@ -41,3 +41,28 @@ See [`docs/measurement.md`](docs/measurement.md) for configuration and maintenan
 Mella belongs in the top navigation on every reader and author-tool page. Story Worlds remains available from Writing rather than occupying a main-menu slot. Bespoke article layouts retain their design but must include the Mella link in their header. Stream templates follow the same rule.
 
 `python3 scripts/check-navigation.py` audits every publishable HTML page and the stream templates. Publication runs this check before packaging, so a missing Mella link or an old Story Worlds menu blocks deployment. The Google ownership-verification file is not a page and is excluded.
+
+
+## Public site search
+
+The small magnifier in every opening navigation opens the shared search panel.
+Command/Ctrl+K also opens it; Escape closes it and returns focus. The separate
+`/search/` page includes a complete linked directory that works without JavaScript.
+No extra named navigation item is added. Queries remain in browser memory, never
+in a URL, analytics event, local storage, or a model request. Existing page-view
+analytics remain in place.
+
+`assets/site-search.js` and `assets/site-search.css` own the approved shared UI.
+`python3 scripts/build-search.py` generates `assets/search-index.json` and
+`search/index.html` from the public sitemap and `scripts/templates/search.html`.
+Only published main content is indexed; scripts, navigation, author tools,
+private folders, untracked files, symlinks and noindex pages are excluded. The
+index loads on first use, favors exact titles, and supports retry and additional
+results. It does not connect to Mella or the private archive.
+
+The Pages build regenerates search after stream publication and sitemap changes.
+New page layouts must retain the opening `/search/` anchor and both search assets;
+`check-navigation.py` enforces that on every page and template. Keep the search
+asset version in that check aligned when changing asset URLs. Run Python tests,
+`node --test tests/*.mjs`, and `python3 scripts/build-search.py --check` before
+publication. Browser acceptance is recorded in `docs/search-release-20261213.json`.

@@ -1,0 +1,23 @@
+{
+  "checks": 164,
+  "issues": [],
+  "state": "local acceptance passed; publishing approved",
+  "public_content_pages": 79,
+  "navigation_pages": 82,
+  "templates": 3,
+  "python_tests": 35,
+  "browser_module_tests": 36,
+  "behaviors": [
+    "exact-title priority",
+    "public main-text retrieval",
+    "index load failure and retry",
+    "focus containment and return",
+    "Escape and Command/Ctrl+K",
+    "no-JavaScript directory",
+    "show more results"
+  ],
+  "boundary": "Public website content only. No Mella, archive, model, or visitor conversation access. Queries remain in browser memory.",
+  "source": "assets/site-search.js; assets/site-search.css; scripts/build-search.py; scripts/templates/search.html",
+  "additional_responsive_checks": 21,
+  "additional_responsive_issues": []
+}

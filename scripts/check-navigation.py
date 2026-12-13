@@ -42,6 +42,11 @@ def check(text, name):
     problems = []
     if '/mella' not in paths:
         problems.append(f'{name}: opening navigation is missing Mella')
+    if '/search' not in paths:
+        problems.append(f'{name}: opening navigation is missing Search')
+    for asset in ('/assets/site-search.css?v=1', '/assets/site-search.js?v=1'):
+        if asset not in text:
+            problems.append(f'{name}: missing search asset {asset}')
     if '/story-worlds' in paths:
         problems.append(f'{name}: Story Worlds belongs under Writing, not the top menu')
     return problems

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build and package public Pages content using the website's own GitHub token."""
 import argparse
+import importlib.util
 from datetime import datetime, timezone
 import json
 import os
@@ -152,6 +153,13 @@ def build(site, source, manifest, package):
     run(site, sys.executable, 'scripts/build-stream.py', '--source', str(source), '--manifest', str(manifest))
     owned = validate_manifest(json.loads(manifest.read_text()))
     update_sitemap(site, source, owned)
+    spec = importlib.util.spec_from_file_location('site_search', site / 'scripts/build-search.py')
+    search = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(search)
+    search.build(site, owned)
+    # Include new generated pages in the same coverage checks as maintained pages.
+    # Only validated generator-owned paths are staged; commit still follows all checks.
+    run(site, 'git', 'add', '-A', '--', *[p for p in owned if (site / p).exists() or git(site, 'ls-files', '--', p)])
     run(site, sys.executable, 'scripts/check-search-discovery.py')
     run(site, sys.executable, 'scripts/check-web-analytics.py')
     run(site, sys.executable, 'scripts/check-navigation.py')
@@ -164,7 +172,7 @@ def build(site, source, manifest, package):
     remote = git(site, 'ls-remote', 'origin', 'refs/heads/main').split()[0]
     if remote != initial:
         raise ValueError('Website main advanced during this build; the next run will regenerate current main')
-    paths = [path for path in owned + ['sitemap.xml'] if (site / path).exists() or git(site, 'ls-files', '--', path)]
+    paths = [path for path in owned + ['sitemap.xml', 'assets/search-index.json', 'search/index.html'] if (site / path).exists() or git(site, 'ls-files', '--', path)]
     run(site, 'git', 'add', '-A', '--', *paths)
     if git(site, 'diff', '--cached', '--name-only'):
         run(site, 'git', '-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-m', 'Update public stream from canonical source')

@@ -1,0 +1,45 @@
+/* Shared public search; scoped to avoid changing article layouts. */
+.fl-search-open{appearance:none;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;min-width:40px;padding:0!important;margin:0 0 0 2px;border:0;border-left:1px solid #12323d30;border-radius:0;background:transparent;color:inherit;cursor:pointer;vertical-align:middle}
+.fl-search-open:hover{color:#007e75;background:#12323d08}
+.fl-search-open:focus-visible,.fl-search-dialog :focus-visible{outline:2px solid #087e75;outline-offset:4px}
+.fl-search-dialog{box-sizing:border-box;position:fixed;inset:100px 0 auto;margin:0 auto;padding:30px 34px 20px;width:650px;max-width:calc(100vw - 36px);max-height:calc(100dvh - 140px);overflow:auto;border:1px solid #b6c2bd;border-top:3px solid #b39455;border-radius:0;background:#f7f5ec;color:#102d37;box-shadow:0 24px 90px #00151b35;font:15px/1.5 ui-sans-serif,system-ui,-apple-system,sans-serif;text-align:left;letter-spacing:normal}
+.fl-search-dialog::backdrop{background:#061c2940;backdrop-filter:blur(2px)}
+.fl-search-dialog *{box-sizing:border-box}
+.fl-search-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.fl-search-dialog .fl-search-kicker{font:650 10px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;color:#5d6f70;margin:0 0 10px}
+.fl-search-dialog h2{font:400 36px/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.035em;color:#102d37;margin:0 0 25px;text-transform:none}
+.fl-search-dialog .fl-search-close{appearance:none;border:0;background:none;color:#425e62;font:300 29px/1 ui-sans-serif,system-ui,sans-serif;width:40px;height:40px;padding:0;cursor:pointer;margin:-8px -10px 0 0}
+.fl-search-label{display:block;font-size:13px;margin:0 0 9px;color:#496164}
+.fl-search-dialog input{appearance:none;display:block;width:100%;border:1px solid #849c98;background:#fffef9;border-radius:0;color:#102d37;font:400 20px/1.5 ui-sans-serif,system-ui,sans-serif;padding:12px 15px;min-height:54px}
+.fl-search-dialog .fl-search-status{font-size:12px;color:#526c6f;margin:18px 0 10px}
+.fl-search-dialog .fl-search-results{list-style:none;margin:0;padding:0}
+.fl-search-results li{padding:0;margin:0;border-top:1px solid #b8c6bf}
+.fl-search-dialog .fl-search-result{display:block;padding:19px 0 21px;text-decoration:none;color:#102d37}
+.fl-search-result:hover h3{text-decoration:underline;text-underline-offset:4px}
+.fl-search-dialog .fl-search-section{font:650 10px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#52716e}
+.fl-search-dialog h3{font:400 27px/1.17 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.025em;margin:7px 0 9px;color:#102d37;text-transform:none}
+.fl-search-dialog .fl-search-result p{font:400 14px/1.6 ui-sans-serif,system-ui,sans-serif;max-width:none;margin:0;color:#486065}
+.fl-search-dialog .fl-search-foot{border-top:1px solid #b8c6bf;padding-top:15px;margin:12px 0 0;font:400 11px/1.5 ui-sans-serif,system-ui,sans-serif;color:#526c6f}
+@media(max-width:720px){.fl-search-open{position:absolute;right:15px;top:12px;border:0;margin:0}.fl-search-host>a:first-child{max-width:calc(100% - 42px)}.fl-search-dialog{inset:18px 0 auto;padding:24px 21px 18px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 36px)}.fl-search-dialog h2{font-size:31px;margin-bottom:22px}.fl-search-dialog input{font-size:17px}.fl-search-dialog h3{font-size:25px}}
+@media print{.fl-search-open,.fl-search-dialog{display:none!important}}
+
+.fl-search-host{position:relative}
+a.fl-search-open{text-decoration:none!important;box-sizing:border-box}
+.fl-search-dialog.fl-search-page{position:relative;inset:auto;max-height:none;margin:48px auto;box-shadow:none}
+.fl-search-page .fl-search-close{display:none}
+.fl-search-directory{padding-top:24px;border-top:1px solid #b8c6bf}
+.fl-search-directory summary{cursor:pointer;font-size:14px}
+.fl-search-directory li{margin:12px 0}
+.fl-search-directory a{color:#102d37}
+.fl-search-more,.fl-search-retry{border:1px solid #849c98;background:#fffef9;color:#102d37;padding:10px 15px;font:inherit;cursor:pointer;margin:10px 0}
+.fl-search-retry[hidden],.fl-search-more[hidden]{display:none}
+html.fl-searching{overflow:hidden}
+@media(max-width:720px){.fl-search-dialog.fl-search-page{margin:24px auto}.fl-search-host{min-height:64px}}
+/* Compact literary mastheads use a different reading menu. Reserve the icon's
+   space without covering those links on narrow phones. */
+@media(max-width:720px){
+  .fl-search-host:has(>.motion-toggle){padding-right:65px}
+  .two-heights-page .fl-search-host{flex-wrap:wrap;gap:12px}
+  .two-heights-page .fl-search-host>.wordmark{flex-basis:100%}
+  .two-heights-page .fl-search-host>.edition{max-width:none;width:100%;justify-content:flex-start}
+}
