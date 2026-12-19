@@ -26,42 +26,42 @@
     <meta name="twitter:title" content="Fieldlight Mesh: What Works, What Doesn't Yet, and What Comes Next">
     <meta name="twitter:description" content="A candid implementation review of the local-first network beneath Fieldlight's intelligence infrastructure.">
     <meta name="twitter:image" content="https://fieldlight.com/assets/articles/fieldlight-mesh-implementation/social-preview.png?v=1">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "@id": "https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/#article",
-        "headline": "Fieldlight Mesh: What Works, What Doesn't Yet, and What Comes Next",
-        "description": "Fieldlight Mesh has working components. It does not yet have a complete operational network.",
-        "url": "https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/"
-        },
-        "author": {
-          "@type": "Person",
-          "@id": "https://fieldlight.com/#anni-mchenry",
-          "name": "Anni McHenry",
-          "url": "https://fieldlight.com/#anni-mchenry"
-        },
-        "copyrightHolder": {
-          "@id": "https://fieldlight.com/#anni-mchenry"
-        },
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://fieldlight.com/#website",
-          "name": "Fieldlight Institute",
-          "url": "https://fieldlight.com/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://fieldlight.com/#organization",
-          "name": "Fieldlight Institute",
-          "url": "https://fieldlight.com/"
-        },
-        "image": "https://fieldlight.com/assets/articles/fieldlight-mesh-implementation/social-preview.png?v=1"
-      }
-    </script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/#article",
+  "headline": "Fieldlight Mesh: What Works, What Doesn't Yet, and What Comes Next",
+  "description": "Fieldlight Mesh has working components. It does not yet have a complete operational network.",
+  "url": "https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://fieldlight.com/#anni-mchenry",
+    "name": "Anni McHenry",
+    "url": "https://fieldlight.com/#anni-mchenry"
+  },
+  "copyrightHolder": {
+    "@id": "https://fieldlight.com/#anni-mchenry"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://fieldlight.com/#website",
+    "name": "Fieldlight Institute",
+    "url": "https://fieldlight.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://fieldlight.com/#organization",
+    "name": "Fieldlight Institute",
+    "url": "https://fieldlight.com/"
+  },
+  "image": "https://fieldlight.com/assets/articles/fieldlight-mesh-implementation/social-preview.png?v=1",
+  "dateModified": "2026-12-18",
+  "datePublished": "2026-07-28"
+}</script>
     <link rel="stylesheet" href="../../styles.css?v=37">
   <link rel="stylesheet" href="/discovery.css?v=4">
 <link rel="alternate" type="application/rss+xml" title="Fieldlight — Everything" href="https://fieldlight.com/stream/feed.xml">
@@ -71,6 +71,8 @@
 <link rel="stylesheet" href="/mella/discovery-links.css?v=1">
 <link rel="stylesheet" href="/assets/site-search.css?v=1">
 <script src="/assets/site-search.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/mesh-december-update.css">
+<meta property="article:modified_time" content="2026-12-18">
 </head>
   <body>
     <header class="site-header global-site-header fl-search-host">
@@ -90,7 +92,54 @@
       <a class="article-source-link" href="https://github.com/annimch04/public-writing/blob/main/edge-infrastructure-and-safety/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next.md">Canonical source ↗</a>
     </nav>
 
-    <main><p class="article-update-note" style="padding:24px 6%;margin:0;background:#fff8e9;color:#253440"><strong>27 November 2026:</strong> A new <a href="/writing/fieldlight-mesh-from-message-passing-to-governed-work/">implementation record</a> covers Mella’s research milestone and the secure Astra–Lemur deployment. The July review below retains its original evidence state.</p>
+    <main><section class="mesh-december-update" id="december-update" aria-label="December implementation update"><h2 id="december-18-2026-where-the-implementation-stands-now">December
+18, 2026 — Where the implementation stands now</h2>
+<p>The July review below records the point at which Fieldlight had
+working local components but had not closed its secure cross-machine
+path. That boundary has moved. The original review remains intact so the
+progress can be read against what was actually missing.</p>
+<h3 id="demonstrated-in-controlled-operation">Demonstrated in controlled
+operation</h3>
+<p>Encrypted, signed exchanges now connect Astra and Lemur. Registered
+human and intelligence identities, key rotation, signed grants, expiry
+and withdrawal have been exercised through real work. A controlled
+replacement preserved the intelligence’s registered identity and
+existing model while retiring the previous messaging key.</p>
+<p>An independent participant on another Mac and network has conversed
+with Mella. The retained signed history verifies the exchange and
+continuity across the participant’s reported disconnection and restart.
+A separate browser pilot has demonstrated registration, a local-model
+answer, an exact message to my protected inbox, and my separately signed
+reply.</p>
+<p>Encrypted recovery copies have been restored from a separate physical
+drive. Restoring the record does not restore permission to act. These
+are tested paths with stated limits, not a claim that every proposed
+Mesh route is operational.</p>
+<h3
+id="implemented-and-tested-independent-release-acceptance-still-pending">Implemented
+and tested; independent release acceptance still pending</h3>
+<p>The newer app brings private source collection and continuation
+together with guided joining, participant conversation, delivery and
+recovery. A return path is built to preserve an existing participant’s
+identity and keys rather than enroll them again. Packaged rehearsals
+have passed; they do not replace an ordinary participant completing the
+released app’s whole flow on another Mac.</p>
+<h3 id="still-to-earn">Still to earn</h3>
+<p>Signed, notarized Mac distribution and the complete independent app
+trial remain open. So do broader discovery and federation, general
+multi-hop operation, a public participant registry, public Town Square
+operation and the full mobile-node field deployment.</p>
+<p>Interpretive correction-following is also unfinished. A response can
+retain its sources and carry a valid signature while reasoning
+incorrectly from them. The December tests preserve those failures rather
+than count successful delivery as successful understanding.</p>
+<p>The fuller December continuation is in <a
+href="https://fieldlight.com/writing/fieldlight-mesh-from-message-passing-to-governed-work/#december-update">From
+Message Passing to Governed Work</a>.</p>
+<hr />
+<p><em>The July 2026 record follows unchanged. Its present-tense claims
+and test counts describe that historical implementation.</em></p>
+</section><p class="article-update-note" style="padding:24px 6%;margin:0;background:#fff8e9;color:#253440"><strong>27 November 2026:</strong> A new <a href="/writing/fieldlight-mesh-from-message-passing-to-governed-work/">implementation record</a> covers Mella’s research milestone and the secure Astra–Lemur deployment. The July review below retains its original evidence state.</p>
       <article class="reading-page mesh-review-page">
         <header class="mesh-review-hero">
           <div class="mesh-review-hero-copy">
@@ -470,7 +519,30 @@
         </div>
       </article>
     <aside class="mella-discovery-link"><span>From the work into a conversation</span><p>Mella is taking shape here. Explore the public work together, approach Anni, and follow the network’s development.</p><a href="/mella/">Meet Mella <span aria-hidden="true">↗</span></a></aside>
-</main>
+<section class="mesh-related-reading" id="related-reading"><h2 id="read-alongside-this-record">Read alongside this record</h2>
+<ul>
+<li><a
+href="https://fieldlight.com/writing/fieldlight-the-self-on-the-wire/">Fieldlight
+| The Self on the Wire</a> — The architectural demand: a digital self
+grounded in local memory, authorship and governed exchange.</li>
+<li><a
+href="https://fieldlight.com/writing/the-right-to-local-intelligence/">The
+Right to Local Intelligence</a> — The constitutional argument for
+keeping intelligence and authority close to the person.</li>
+<li><a href="https://fieldlight.com/writing/the-third-institution/">The
+Third Institution</a> — What must persist when a human–intelligence
+relationship develops obligations, disagreements and a history of its
+own.</li>
+<li><a
+href="https://fieldlight.com/writing/one-export-is-not-an-archive/">One
+Export Is Not an Archive</a> — The preservation problem behind
+continuity: what a record contains, what it omits, and how those claims
+can be checked.</li>
+<li><a href="https://fieldlight.com/mella/">Meet Mella</a> — The
+participant, the workspace and the public entrance into the developing
+network.</li>
+</ul>
+</section></main>
 <div class="fl-discovery"><section aria-labelledby="fl-follow-title" class="fl-follow" id="fl-follow"><div class="fl-follow-copy"><p class="fl-discovery-label">Follow Fieldlight</p><h2 id="fl-follow-title">The work continues.</h2><p>Writing, research, photographs, and thoughts by Anni McHenry. Follow the full stream in your reader, or receive substantial new work by email.</p></div><div class="fl-follow-actions"><form action="https://buttondown.com/api/emails/embed-subscribe/fieldlight" class="fl-email-form" method="post"><label for="fl-subscribe-email">Receive new work by email</label><div class="fl-email-controls"><input aria-describedby="fl-email-consent" autocomplete="email" id="fl-subscribe-email" name="email" placeholder="Your email address" required="" type="email"/><input name="embed" type="hidden" value="1"/><button type="submit">Subscribe</button></div><p id="fl-email-consent">New work and substantial updates. Confirm by email; unsubscribe at any time. Email delivery by <a href="https://buttondown.com/privacy">Buttondown</a>.</p></form><div class="fl-feed-choices" aria-label="RSS subscriptions"><a class="fl-feed-link" href="/stream/feed.xml"><span>Everything <small>Thoughts, photographs, and publications</small></span><span aria-hidden="true">↗</span></a><a class="fl-feed-link" href="/feed.xml"><span>Publications <small>Essays, research, fiction, and finished works</small></span><span aria-hidden="true">↗</span></a></div><details><summary>New to RSS?</summary><p>A feed reader gathers posts from sites you choose. Follow <a href="/stream/feed.xml">Everything</a> for the full stream, or <a href="/feed.xml">Publications</a> for finished works. You can also <a href="/stream/">read the stream here</a>.</p></details></div></section></div>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a8ece4976a604339bac4dbb72a6c5856"}'></script>

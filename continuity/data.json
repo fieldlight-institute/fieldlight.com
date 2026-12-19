@@ -96,7 +96,8 @@
       "primaryThread": "local-intelligence",
       "threads": [
         "local-intelligence"
-      ]
+      ],
+      "changedAt": "2026-12-18"
     },
     {
       "id": "FLW-0010",
@@ -676,7 +677,7 @@
       "id": "FLW-0062",
       "title": "Fieldlight Mesh: From Message Passing to Governed Work",
       "url": "/writing/fieldlight-mesh-from-message-passing-to-governed-work/",
-      "changedAt": "2026-11-27T19:15:00-06:00",
+      "changedAt": "2026-12-18",
       "form": "implementation report",
       "primaryThread": "local-intelligence",
       "threads": [
