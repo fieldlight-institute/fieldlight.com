@@ -152,6 +152,10 @@ def build(site, source, manifest, package):
     initial = revision(site)
     run(site, sys.executable, 'scripts/build-stream.py', '--source', str(source), '--manifest', str(manifest))
     owned = validate_manifest(json.loads(manifest.read_text()))
+    run(site, sys.executable, 'scripts/build-directory.py')
+    # Include removed profiles in staging so withdrawal reaches search and Pages.
+    profiles = ['directory/index.html', 'directory/anni-mchenry/index.html', 'directory/mella/index.html']
+    owned += profiles
     update_sitemap(site, source, owned)
     spec = importlib.util.spec_from_file_location('site_search', site / 'scripts/build-search.py')
     search = importlib.util.module_from_spec(spec)

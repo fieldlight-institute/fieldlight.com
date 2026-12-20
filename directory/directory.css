@@ -1,0 +1,22 @@
+.people{color:#132f35;background:#f6f4eb}
+.people main,.people footer{width:min(1080px,88vw);margin:0 auto;overflow-wrap:anywhere}
+.people main{padding:clamp(36px,6vw,85px) 0 48px}
+.people main span,.people article h3,.people .single h2{font:650 .77rem/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#366762}
+.people main h1,.people .profiles h2{font:400 clamp(2.2rem,5vw,4.7rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:.32em 0 .55em}
+.people .profiles h2{font-size:clamp(2rem,3vw,3.2rem)}
+.people main a,.people footer a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#87a6a1}
+.people main a:hover,.people footer a:hover{text-decoration-color:currentColor}
+.people #lookup{font:500 1rem/1.5 system-ui}
+.people input{display:block;padding:.9rem 1rem;margin:10px 0 0;font:inherit;width:100%;border:1px solid #86a69d;border-radius:5px;background:#fffef9;color:inherit}
+.people .profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:24px}
+.people article{margin-top:32px;padding:clamp(20px,3vw,42px);background:#fffdf6;border-top:3px solid #427a72}
+.people article[data-profile$="/mella/"]{background:#e3efea;border-color:#ac6446}
+.people article:not([hidden]){display:flex;flex-direction:column;align-items:flex-start}
+.people article p{font:400 1.25rem/1.55 Georgia,serif;margin:0 0 28px}
+.people .single{max-width:790px}
+.people ul{padding-left:1.2em;margin:12px 0 28px}
+.people li,.people footer,.people .address{font:400 1rem/1.6 system-ui}
+.people li+li{margin-top:7px}
+.people .reach{margin-top:auto;font-weight:600}
+.people footer{padding:22px 0 60px;color:#435b5b;border-top:1px solid #b5beb7}
+@media(max-width:700px){.people .profiles{gap:0}.people main h1{font-size:clamp(1.9rem,8vw,3rem)}}

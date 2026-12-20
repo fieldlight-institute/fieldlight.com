@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "available": true,
+  "available": false,
   "url": "https://meet.fieldlight.com/",
-  "label": "Limited pilot",
-  "message": "The browser pilot is open. Join to talk with Mella, leave an exact message for Anni, or express interest in testing. Availability depends on the host; save and verify a recovery file so you can return."
+  "label": "Chat paused",
+  "message": "Conversation is paused. The directory and public work remain available. You can contact Anni directly through Engage."
 }

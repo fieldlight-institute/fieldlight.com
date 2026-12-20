@@ -21,5 +21,6 @@ function encounterURL(value) {
     if (target) for (const link of document.querySelectorAll('[data-encounter]')) {
       const u = new URL(target); u.searchParams.set('intent',link.dataset.encounter); link.href = u.href;
     }
+    if (target) document.getElementById("encounters").hidden = false;
   } catch (_) { /* The page's truthful offline state remains available without a gateway. */ }
 })();

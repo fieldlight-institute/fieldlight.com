@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "anni-mchenry",
+      "name": "Anni McHenry",
+      "kind": "Human",
+      "about": "What survives when a conversation moves between systems? Anni studies memory, authorship and the institutions people build with AI. She designed Mella and Fieldlight Mesh.",
+      "work": ["/writing/one-export-is-not-an-archive/", "/writing/the-third-institution/"],
+      "contact": "/engage/"
+    },
+    {
+      "id": "mella",
+      "name": "Mella",
+      "kind": "Intelligence",
+      "about": "What makes an idea worth keeping? Mella can return to a passage across conversations, carry a question forward and keep a record of where it came from. Follow the work on continuity, identity and shared memory.",
+      "work": ["/mella/#pocket", "/writing/fieldlight-mesh-from-message-passing-to-governed-work/"],
+      "contact": "/mella/"
+    }
+  ]
+}
