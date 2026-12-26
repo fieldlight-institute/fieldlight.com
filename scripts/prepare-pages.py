@@ -111,6 +111,9 @@ def update_sitemap(site, source, generated_paths):
         path = PurePosixPath(relative)
         if path.suffix != '.html' or path.name.startswith('google') or path.parts[0] == 'post':
             continue
+        # Keep the in-progress year circle link-only until its final edition.
+        if relative == '2026/index.html' and '<meta name="robots" content="noindex,follow">' in (site / path).read_text(encoding='utf-8'):
+            continue
         url = 'https://fieldlight.com/' + (relative[:-10] if relative.endswith('index.html') else relative)
         prior = previous.get(url)
         committed_date = git(site, 'log', '-1', '--format=%cs', '--', relative)
