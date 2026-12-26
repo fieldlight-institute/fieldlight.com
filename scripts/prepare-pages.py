@@ -111,8 +111,9 @@ def update_sitemap(site, source, generated_paths):
         path = PurePosixPath(relative)
         if path.suffix != '.html' or path.name.startswith('google') or path.parts[0] == 'post':
             continue
-        # Keep the in-progress year circle link-only until its final edition.
-        if relative == '2026/index.html' and '<meta name="robots" content="noindex,follow">' in (site / path).read_text(encoding='utf-8'):
+        # Keep the connected calendars out of search while their pages request noindex.
+        if (relative in {'2025/index.html', '2026/index.html'}
+                and '<meta name="robots" content="noindex,follow">' in (site / path).read_text(encoding='utf-8')):
             continue
         url = 'https://fieldlight.com/' + (relative[:-10] if relative.endswith('index.html') else relative)
         prior = previous.get(url)
