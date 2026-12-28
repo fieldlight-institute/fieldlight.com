@@ -12,6 +12,23 @@
   ],
   "items": [
     {
+      "id": "https://fieldlight.com/writing/how-to-keep-a-gardener/",
+      "url": "https://fieldlight.com/writing/how-to-keep-a-gardener/",
+      "title": "How to Keep a Gardener",
+      "summary": "A woman keeps an inventory of her plants. The plants, it turns out, have been keeping one of her. An illustrated garden fiction by Anni McHenry and Codex.",
+      "date_published": "2026-12-27T19:14:00-06:00",
+      "image": "https://fieldlight.com/writing/how-to-keep-a-gardener/share.jpg",
+      "authors": [
+        {
+          "name": "Anni McHenry"
+        },
+        {
+          "name": "Codex"
+        }
+      ],
+      "content_text": "A woman keeps an inventory of her plants. The plants, it turns out, have been keeping one of her. An illustrated garden fiction by Anni McHenry and Codex."
+    },
+    {
       "id": "https://fieldlight.com/writing/what-an-orchard-makes-possible/",
       "url": "https://fieldlight.com/writing/what-an-orchard-makes-possible/",
       "title": "What an Orchard Makes Possible",
