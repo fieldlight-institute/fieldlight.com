@@ -24,22 +24,20 @@
 <meta name="twitter:image" content="https://fieldlight.com/writing/how-to-keep-a-gardener/share.jpg">
 <meta name="twitter:image:alt" content="How to Keep a Gardener by Anni McHenry and Codex. A woman in a red dress sleeps among strawberries on the book cover.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "How to Keep a Gardener", "url": "https://fieldlight.com/writing/how-to-keep-a-gardener/", "image": "https://fieldlight.com/writing/how-to-keep-a-gardener/art/01.jpg", "description": "A woman keeps an inventory of her plants. The plants, it turns out, have been keeping one of her. An illustrated garden fiction by Anni McHenry and Codex.", "numberOfPages": 64, "inLanguage": "en", "bookEdition": "First edition", "datePublished": "2026-12-27", "author": [{"@type": "Person", "name": "Anni McHenry"}, {"@type": "Thing", "name": "Codex"}], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Fieldlight"}}</script>
+<link rel="stylesheet" href="../../styles.css?v=46">
 <link rel="stylesheet" href="/assets/site-search.css?v=1">
 <script defer src="/assets/site-search.js?v=1"></script>
 <style>
-*{box-sizing:border-box}
-:root{--ink:#151b32;--red:#a32c19;--edge:#50432636;--ui:"Avenir Next","Helvetica Neue",Arial,sans-serif;--display:"Big Caslon","Iowan Old Style",Georgia,serif}
-body{margin:0;background:#faf3e4;color:var(--ink);font:19px/1.5 "Iowan Old Style",Georgia,serif}
-#shelf{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 23% 35%,#fffbf0,transparent 56%),linear-gradient(108deg,#eee1cb,#fff9eb 69%,#f7efde)}
-#shelf a{color:inherit;text-decoration:none}
-#shelf header,#shelf footer{display:flex;align-items:center;justify-content:space-between;margin:0 5%;font:500 14px/1.4 var(--ui)}
-#shelf header{border-bottom:1px solid var(--edge);height:77px}
-#shelf nav,.mark,.copy,.action,.downloads,.downloads a{display:flex;align-items:center}
-#shelf nav{gap:25px}#shelf .fl-search-open{position:static}#shelf[hidden]{display:none}
-.mark{gap:9px;font:normal 29px/1 var(--display);letter-spacing:-1px}
-.mark img{width:30px}
-#shelf main{display:grid;grid-template-columns:43% 1fr;align-items:center;width:min(83%,1090px);margin:auto;gap:10%;padding:54px 0 62px}
-.jacket{display:block;width:min(100%,48vh);max-width:445px;justify-self:end;position:relative;border-radius:4px 2px 2px 4px;box-shadow:1px 2px #362819,2px 3px #f0dfbf,4px 5px #c8b99d,5px 6px #f5e5c3,6px 7px #574134,8px 13px 15px #37211432,17px 29px 42px #47301945;transition:transform .25s}
+#shelf{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;background:#f2ecdf}
+#shelf[hidden]{display:none}
+#shelf main,#shelf footer{--red:#a32c19;--edge:#50432636;--ui:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:"Big Caslon","Iowan Old Style",Georgia,serif}
+#shelf main{font:19px/1.5 "Iowan Old Style",Baskerville,Georgia,serif;color:var(--ink);min-width:0}
+#shelf main a{color:inherit;text-decoration:none}
+#shelf main :is(h1,p){word-break:normal;overflow-wrap:normal}
+#shelf footer{display:flex;align-items:center;justify-content:space-between;margin:0 5%;font:500 14px/1.4 var(--ui)}
+.copy,.action,.downloads,.downloads a{display:flex;align-items:center}
+#shelf main{display:grid;grid-template-columns:43% 1fr;align-items:center;width:min(83%,1090px);margin:auto;gap:10%;padding:clamp(40px,6vh,66px) 0 clamp(48px,7vh,78px)}
+.jacket{display:block;width:min(100%,45vh);max-width:445px;justify-self:end;position:relative;border-radius:4px 2px 2px 4px;box-shadow:1px 2px #362819,2px 3px #f0dfbf,4px 5px #c8b99d,5px 6px #f5e5c3,6px 7px #574134,8px 13px 15px #37211432,17px 29px 42px #47301945;transition:transform .25s}
 .jacket img{width:100%;height:auto;display:block;border-radius:inherit}
 .jacket:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#04051555,transparent 1%,#fff2 2%,#0e0c183b 3%,transparent 4%)}
 .jacket:hover{transform:translateY(-4px)}
@@ -54,23 +52,33 @@ body{margin:0;background:#faf3e4;color:var(--ink);font:19px/1.5 "Iowan Old Style
 #shelf .downloads{gap:22px;margin:23px 0 0;font:550 15px/1.35 var(--ui)}
 .downloads a,.copy{gap:7px}
 .downloads a+ a{border-left:1px solid var(--edge);padding-left:22px}
-#shelf .downloads a:hover,#shelf nav a:hover,.copy:hover,#shelf footer a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+#shelf .downloads a:hover,.copy:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
 #shelf footer{border-top:1px solid var(--edge);padding:15px 0;color:#594f41;font-size:13px;gap:20px}
 .copy{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:9px 0}
 #shelf footer div{display:flex;align-items:center;gap:24px}
-:focus-visible{outline:3px solid #27716c;outline-offset:5px}
+#shelf main :focus-visible,.copy:focus-visible{outline:3px solid #27716c;outline-offset:5px}
 #reader{width:100%;height:100dvh;position:fixed;inset:0;border:0;background:#111426;z-index:99}
 body:has(#reader:not([hidden])){overflow:hidden}
+/* Keep the shared wordmark and all the primary links visible on narrow screens. */
+@media(min-width:721px) and (max-width:960px){
+ .global-site-header{flex-wrap:wrap;row-gap:10px}
+ .global-site-header .brand{white-space:nowrap}
+ .global-site-header .nav{flex:1 0 max-content;gap:clamp(10px,calc(10vw - 72px),24px)}
+}
+@media(max-width:470px){
+ .global-site-header .nav{flex-wrap:wrap;gap:0 7px}
+ .article-breadcrumb-path span[aria-current],.article-breadcrumb-path .article-breadcrumb-separator:nth-last-child(2){display:none}
+ .article-breadcrumb-path{flex-wrap:wrap;row-gap:4px}
+}
 @media(max-width:880px){
  #shelf main{width:89%;gap:7%;grid-template-columns:42% 1fr}
  #shelf .downloads{gap:12px;font-size:14px}.downloads a+a{padding-left:12px}
 }
 @media(max-width:700px){
- #shelf header{height:60px}.mark{font-size:23px;gap:6px}.mark img{width:23px}#shelf nav{gap:12px;font-size:13px}
- #shelf main{display:flex;flex-direction:column;width:90%;padding:29px 0 33px;gap:30px;text-align:center}
- .jacket{width:clamp(158px,26svh,269px);max-width:65%}
+ #shelf main{display:flex;flex-direction:column;width:90%;padding:25px 0 30px;gap:24px;text-align:center}
+ .jacket{width:clamp(158px,23svh,269px);max-width:65%}
  .tag{justify-content:center;font-size:10px;margin-bottom:12px}.tag:after{content:"";height:1px;background:currentColor;width:36px}
- #shelf h1{font-size:clamp(33px,9.8vw,52px);margin-bottom:9px;line-height:1.06}
+ #shelf h1{font-size:clamp(28px,9.5vw,52px);margin-bottom:9px;line-height:1.06}
  #shelf h1 i{display:inline}
  .names{font-size:19px}
  .blurb{font-size:18px;max-width:320px;margin:14px auto 20px;line-height:1.35;text-wrap:balance}
@@ -79,12 +87,26 @@ body:has(#reader:not([hidden])){overflow:hidden}
  .downloads a+a{padding-left:18px}
  #shelf footer,#shelf footer div{gap:12px;font-size:12px}
 }
-@media(max-width:420px){#shelf footer{flex-wrap:wrap;justify-content:center;gap:3px}.fl-search-open{min-width:30px!important;width:30px!important;flex-basis:30px!important}}
+@media(max-width:420px){#shelf footer{flex-wrap:wrap;justify-content:center;gap:3px 14px}}
 </style>
 </head><body>
 <div id="shelf">
-<header><a class="mark" href="/"><img src="/assets/fieldlight-burst-48.png" alt="">Fieldlight</a>
-<nav aria-label="Fieldlight"><a href="/writing/">Writing</a><a href="/mella/">Mella</a><a class="fl-search-open" href="/search/" aria-label="Search Fieldlight" title="Search Fieldlight (⌘K or Ctrl+K)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></header>
+<header class="site-header global-site-header fl-search-host">
+      <a class="brand" href="../../" aria-label="Fieldlight Institute home">
+        <span class="brand-name">Fieldlight Institute</span>
+      </a>
+      <nav class="nav global-primary-nav" aria-label="Primary navigation">
+        <a href="../../institute/">The Institute</a>
+        <a href="../../systems/">Systems</a>
+        <a href="../" aria-current="page">Writing</a><a href="/stream/">Stream</a>
+        <a href="/mella/">Mella</a>
+        <a href="../../continuity/">Continuity</a>
+      <a href="/engage/">Engage</a><a class="fl-search-open" href="/search/" aria-label="Search Fieldlight" title="Search Fieldlight (⌘K or Ctrl+K)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav>
+    </header>
+<nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <div class="article-breadcrumb-path"><a href="../">Writing</a><span class="article-breadcrumb-separator">/</span><a href="../#fiction-myth-and-story-worlds">Fiction, myth, and story worlds</a><span class="article-breadcrumb-separator">/</span><span aria-current="page">How to Keep a Gardener</span></div>
+      <a class="article-source-link" href="https://github.com/annimch04/public-writing/blob/main/fiction-myth-and-story-worlds/how-to-keep-a-gardener.md">Canonical source ↗</a>
+    </nav>
 <main>
 <a href="#read" class="jacket" aria-label="Open How to Keep a Gardener"><img width="1024" height="1536" src="art/01.jpg" alt="A woman in a red dress asleep among strawberries." fetchpriority="high"></a>
 <div class="text">
@@ -99,7 +121,7 @@ body:has(#reader:not([hidden])){overflow:hidden}
 </div>
 </div>
 </main>
-<footer><span>First edition &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; 64 pages</span><div><a class="article-source-link" href="https://github.com/annimch04/public-writing/blob/main/fiction-myth-and-story-worlds/how-to-keep-a-gardener.md">Story text ↗</a>
+<footer><span>First edition &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; 64 pages</span><div>
 <button class="copy" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span aria-live="polite">Copy link</span></button></div></footer>
 </div>
 <iframe id="reader" hidden title="How to Keep a Gardener, illustrated reader"></iframe>
