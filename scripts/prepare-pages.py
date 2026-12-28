@@ -70,7 +70,7 @@ def public_file(relative):
         return False
     if relative == 'stream/publications.json':
         return False  # Preserved generator input, not reader-facing data.
-    return relative == 'CNAME' or path.suffix.lower() in PUBLIC_SUFFIXES
+    return relative in {'CNAME', 'writing/how-to-keep-a-gardener/How-to-Keep-a-Gardener.epub'} or path.suffix.lower() in PUBLIC_SUFFIXES
 
 
 def public_files(site):

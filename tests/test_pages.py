@@ -14,6 +14,10 @@ spec.loader.exec_module(pages)
 
 
 class PagesTests(unittest.TestCase):
+    def test_gardener_epub_is_public_without_enabling_other_epubs(self):
+        self.assertTrue(pages.public_file('writing/how-to-keep-a-gardener/How-to-Keep-a-Gardener.epub'))
+        self.assertFalse(pages.public_file('writing/how-to-keep-a-gardener/early.epub'))
+
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
